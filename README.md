@@ -26,25 +26,95 @@ form microinteractions, change
 highlighting, scroll behavior, and data transitions. Agents load it only
 when a task touches one of those techniques.
 
-## Use
+## Install
 
-Copy this folder into your agent's skills directory as
-`premium-ui-motion/`, or point your agent at `SKILL.md`. The folder name
-must stay `premium-ui-motion` to match the skill name.
+This repository is private, so authenticate with GitHub first
+(`gh auth login`, or use an SSH key with access). Then clone it straight
+into your agent's skills directory. The folder name must stay
+`premium-ui-motion` to match the skill name.
 
-| Agent | Project scope | Personal scope |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/premium-ui-motion/` | `~/.claude/skills/premium-ui-motion/` |
-| Codex | `.agents/skills/premium-ui-motion/` | `~/.agents/skills/premium-ui-motion/` |
-| Antigravity | `.agents/skills/premium-ui-motion/` | `~/.gemini/config/skills/premium-ui-motion/` |
-| OMP (oh-my-pi) | `.omp/skills/premium-ui-motion/` | `~/.omp/agent/skills/premium-ui-motion/` |
+### Claude Code
+
+```bash
+# Personal (all projects)
+mkdir -p ~/.claude/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.claude/skills/premium-ui-motion
+
+# Project scope (run from the project root)
+mkdir -p .claude/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git .claude/skills/premium-ui-motion
+```
+
+Invoke with `/premium-ui-motion`.
+
+### Codex
+
+```bash
+# Personal (all projects)
+mkdir -p ~/.agents/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.agents/skills/premium-ui-motion
+
+# Project scope (run from the project root)
+mkdir -p .agents/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git .agents/skills/premium-ui-motion
+```
+
+Invoke with `$premium-ui-motion`.
+
+### Antigravity
+
+```bash
+# Personal (all projects)
+mkdir -p ~/.gemini/config/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.gemini/config/skills/premium-ui-motion
+
+# Project scope (run from the project root)
+mkdir -p .agents/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git .agents/skills/premium-ui-motion
+```
+
+Invoke with `/premium-ui-motion`.
+
+### OMP (oh-my-pi)
+
+```bash
+# Personal (all projects)
+mkdir -p ~/.omp/agent/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.omp/agent/skills/premium-ui-motion
+
+# Project scope (run from the project root)
+mkdir -p .omp/skills
+git clone https://github.com/omeg4monx/premium-ui-motion.git .omp/skills/premium-ui-motion
+```
+
+Invoke with `/skill:premium-ui-motion`.
+
+### One clone for every agent
+
+Clone once, then symlink the same folder into each agent so a single
+`git pull` updates all of them:
+
+```bash
+git clone https://github.com/omeg4monx/premium-ui-motion.git ~/skills/premium-ui-motion
+mkdir -p ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills ~/.omp/agent/skills
+ln -s ~/skills/premium-ui-motion ~/.claude/skills/premium-ui-motion
+ln -s ~/skills/premium-ui-motion ~/.agents/skills/premium-ui-motion
+ln -s ~/skills/premium-ui-motion ~/.gemini/config/skills/premium-ui-motion
+ln -s ~/skills/premium-ui-motion ~/.omp/agent/skills/premium-ui-motion
+```
+
+### Update
+
+```bash
+git -C <install-path>/premium-ui-motion pull
+```
 
 The skill uses only the open Agent Skills frontmatter fields (`name`,
 `description`, `compatibility`, `metadata`), so the same folder works in
-all four without edits. Invocation differs per agent: `/premium-ui-motion`
-in Claude Code and Antigravity, `$premium-ui-motion` in Codex,
-`/skill:premium-ui-motion` in OMP. Every agent also activates it
-automatically when a request matches the description.
+all four agents without edits. Every agent also activates it
+automatically when a request matches the description. The bundled
+`README.md` inside the installed folder is harmless; agents read
+`SKILL.md`.
 
 ## Source
 
