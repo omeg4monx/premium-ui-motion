@@ -69,6 +69,29 @@ sources disagree, and which exact values are this skill's synthesis.
   to the platform compositor fixed frame rate and launch time. Basis
   for the vector-animation budget and static fallback rule.
 
+- **MDN / web platform**: view transitions (same-document Baseline,
+  cross-document opt-in, unique names, instant fallback), scroll-driven
+  animations (Baseline newly available October 2026, declarative
+  timelines instead of scroll listeners).
+- **Material 3 Expressive**: spring motion schemes split into spatial
+  specs that may overshoot and effects specs (color, opacity) that
+  never bounce; shape morphing as state communication; button groups
+  and FAB menus reacting as a group.
+- **Hover-intent practice** (Material tooltip delay, NN/g hover
+  guidance, component-library behavior): first tooltip after
+  400-500 ms rest, instant neighbors in a warm group, safe-triangle
+  travel, grace periods, Escape dismissal.
+- **Drag-and-drop practice** (shipped SaaS patterns, WCAG 2.5.7):
+  activation threshold, lifted preview with placeholder or insertion
+  line, boundary dead band, edge autoscroll, commit-on-drop with
+  cancel restore, non-drag alternative.
+- **NN/g carousel research**: auto-forwarding ignored like ads, five
+  or fewer frames, controls inside, reading time about three words
+  per second, never auto-forward on phones.
+- **Theme-switch practice**: correct theme before first paint,
+  transitions suppressed on load, single cross-fade or view
+  transition on deliberate toggle, instant under reduced motion.
+
 ## Where the check changed the skill
 
 - Easing is now chosen by lifecycle (decelerate in, accelerate out,
@@ -88,6 +111,11 @@ sources disagree, and which exact values are this skill's synthesis.
   gesture technique.
 - Semantic role tokens (Atlassian) and interaction-responsiveness
   protection (web.dev INP) joined the token and performance sections.
+- The technique library grew from 15 to 25 entries: platform view
+  transitions, scroll-driven functional motion, hover intent, drag
+  and reorder, carousels, theme transitions, presence/realtime,
+  media motion, shape morphs, and guided spotlights are real industry
+  cases the first library did not cover.
 
 ## Synthesis, not constants
 

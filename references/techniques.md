@@ -346,6 +346,145 @@ flicker off.
   lag animation; the data point highlight scales with the spring token.
 - Under reduced motion, data swaps instantly with the new values labeled.
 
+## 16. Platform view and page transitions
+
+- Prefer the platform's own transition mechanism where one exists
+  (browser view transitions, native navigation transitions) over a
+  hand-rolled clone: it keeps persistent chrome still, morphs named
+  shared elements, and falls back to an instant change where
+  unsupported. The transition is an enhancement, never a dependency.
+- Name only the elements that carry continuity (hero image, title,
+  header); everything else cross-fades as one. Names must be unique
+  during the transition or it silently aborts.
+- Fetch and prepare the next state before starting; never freeze the
+  current screen while waiting on network inside the transition.
+- Back and forward mirror each other, reduced motion turns the whole
+  thing off, and a second navigation mid-transition wins immediately.
+
+## 17. Scroll-driven functional motion
+
+- Tie progress to scroll position, not time, for reading progress,
+  shrinking headers, and reveal-on-enter: the user's finger or wheel
+  is the easing curve, so the mapping itself stays linear and direct.
+- Prefer declarative platform scroll timelines over scroll listeners;
+  listeners that read geometry and write styles per frame are a jank
+  and memory-leak source. Where listeners are unavoidable, throttle to
+  animation frames, read before writing, and remove them on unmount.
+- Reveal once when an element enters, then leave it alone; content
+  needed for reading is never hidden waiting for a scroll trigger,
+  and nothing replays when scrolling back up.
+- Parallax depth and scroll storytelling stay in expressive territory
+  below; functional scroll motion only reports position and progress.
+
+## 18. Hover intent and tooltip timing
+
+- Hover answers intention, not position: a passing pointer opens
+  nothing. First tooltip waits about 400-500 ms of rest, then fades in
+  over the micro duration; keyboard focus shows it immediately; touch
+  never depends on hover.
+- Once one tooltip in a group has shown, neighbors show instantly
+  while the pointer keeps browsing the group; the delay resets after
+  the pointer leaves the group for a few hundred milliseconds.
+- Interactive overlays forgive travel: bridge the gap between trigger
+  and panel, hold open while the pointer heads toward the panel
+  (safe-triangle logic), and allow a 150-300 ms grace period on exit.
+  Cascading menus delay switching to crossed items by about 150-250 ms.
+- Escape dismisses without moving focus, the overlay itself is
+  hoverable, and nothing essential lives only in a tooltip.
+
+## 19. Drag, reorder, and drop
+
+- Signal draggability honestly: a handle on dense lists, grab cursor
+  and lift on whole objects. Activation needs a small movement
+  threshold so scrolling and clicking never pick items up by accident.
+- On lift, the item detaches visibly (shadow, slight scale) keeping
+  the exact grab offset; a full-size placeholder or insertion line
+  shows where release will land, updating continuously, with a small
+  dead band at slot boundaries so the gap does not chatter.
+- Neighbors retarget from their current rendered position when
+  direction reverses; autoscroll near container edges accelerates
+  gently with penetration and stops cleanly at bounds and on release.
+- Commit once on drop, restore the original order on cancel or
+  capture loss, persist optimistically with visible revert on failure.
+- Every drag has a non-drag alternative (move buttons, menu actions)
+  with focus kept on the control and the new position announced.
+
+## 20. Carousels and pagers
+
+- Default to manual: autoplay carousels are ignored like ads, outrun
+  reading, and fail user control. If one auto-advances, it gets a
+  visible stop control, pauses on hover and focus, gives each slide
+  reading time (about three words per second plus image time), and
+  never auto-forwards on phones.
+- Keep five or fewer frames, most important first, controls inside
+  the carousel and large enough to tap; dots alone are a weak cue, so
+  show a peek of the next item where the layout allows.
+- Swipe follows the finger one-to-one with snap points and velocity;
+  arrows, dots, and keyboard reach every frame, and important content
+  is reachable without the carousel at all.
+
+## 21. Theme and appearance transitions
+
+- The correct theme is true before first paint; a flash of the wrong
+  theme is a bug, not an animation opportunity. Transitions stay
+  disabled during initial load and enable only for deliberate toggles.
+- On toggle, cross-fade colors once over about 200 ms as a single
+  event, or use a platform view transition; never animate every
+  element's colors independently, and never transition `all`.
+- Respect reduced motion with an instant switch, keep the toggle's
+  accessible name and state truthful across system/light/dark, and
+  re-check contrast in both themes instead of inverting one palette.
+
+## 22. Presence and realtime motion
+
+- Live signals stay calm: typing indicators, presence dots, and
+  collaborator cursors move smoothly but never bounce, flash, or steal
+  focus; remote cursors interpolate between updates instead of
+  teleporting, and stale presence fades out rather than freezing.
+- Incoming content inserts without shifting what the user is reading:
+  anchor scroll position, badge new items, and let the user jump.
+  Counts and badges update in place with the change highlight, not a
+  replay of list entrance.
+- Connection loss and recovery are stated in words with a subtle
+  banner slide; motion never implies data is live when it is not.
+
+## 23. Media motion
+
+- Scrubbing, seeking, and volume follow the finger one-to-one with
+  immediate preview; releasing commits once. Play/pause morphs the
+  icon in place and confirms state in words for assistive technology.
+- Picture-in-picture and fullscreen morph from the inline player
+  keeping playback continuous; exiting returns to the exact spot.
+- Audio levels and waveforms animate from real signal only, capped in
+  amplitude, and freeze under reduced motion; story and progress
+  segments advance linearly and pause on press-and-hold.
+- Autoplaying media is muted, pausable, and stops offscreen; motion
+  in video never carries information the captions do not.
+
+## 24. Shape and component morphs
+
+- Morph shape to signal state: a button's corner radius tightening on
+  press, a floating action button opening into its menu, a split
+  button's chevron rotating, a loading indicator cycling shapes.
+  The morph rides the spatial spring; color and opacity changes use
+  critically damped effects timing and never bounce.
+- Neighboring controls may react as a group (button groups squishing
+  around the pressed member) only while the pressed target stays
+  full-size and labels stay readable.
+- Morphs are state communication, not decoration: if the shape change
+  does not say selected, open, loading, or done, it does not ship.
+
+## 25. Guided spotlight and coach marks
+
+- Onboarding highlights one target at a time: dim the rest, ring or
+  gently pulse the target twice at most, and anchor the explanation
+  card to it with trigger-origin motion.
+- Every step is skippable, the whole tour is dismissible in one tap,
+  and it never blocks the underlying task or replays uninvited.
+- Spotlight movement between steps travels directly and briefly;
+  under reduced motion it cuts. Focus moves with the card and returns
+  to the target when the tour ends.
+
 ## Expressive territory (gated)
 
 Parallax, scroll-driven storytelling, 3D tilt, magnetic hover, animated
