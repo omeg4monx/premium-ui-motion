@@ -28,7 +28,7 @@ when a task touches one of those techniques.
 
 ## Demo: one example per technique
 
-Each technique with an animated result preview, a concrete scenario, and snippet. A clickable version of the core motions is in [demo/index.html](demo/index.html) (open it in a browser). Full rules in
+Each technique with an animated result preview, a concrete scenario, and snippet. For the real thing, open [demo/index.html](demo/index.html) in a browser: a working mini storefront (TokoKita) with realistic products, prices, cart, checkout, orders, sales chart, wishlist drag-reorder, seller chat, theme toggle, and a guided tour, each section labeled with the techniques it uses. The previews below are simplified illustrations; the demo page is the real-case behavior. Full rules in
 [references/techniques.md](references/techniques.md), same examples in
 [references/examples.md](references/examples.md).
 
