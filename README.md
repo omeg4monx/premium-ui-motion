@@ -103,6 +103,34 @@ ln -s ~/skills/premium-ui-motion ~/.gemini/config/skills/premium-ui-motion
 ln -s ~/skills/premium-ui-motion ~/.omp/agent/skills/premium-ui-motion
 ```
 
+### Without git clone
+
+With the skills CLI (Node.js 22.20 or later), one command installs into
+Claude Code, Codex, and Antigravity at personal scope. Private
+repositories use the same command; it reuses your existing Git, GitHub
+CLI, or SSH authentication:
+
+```bash
+npx skills add omeg4monx/premium-ui-motion -a claude-code -a codex -a antigravity -g
+```
+
+Drop `-g` to install into the current project instead. OMP is not a
+target of that CLI yet, so use the clone or ZIP route for OMP.
+
+Or download a snapshot tarball through the GitHub CLI and unpack it
+straight into place, no clone and no `.git` folder:
+
+```bash
+# Example: Claude Code, personal scope. Swap the target path per agent.
+mkdir -p ~/.claude/skills/premium-ui-motion
+gh api repos/omeg4monx/premium-ui-motion/tarball \
+  | tar -xz --strip-components=1 -C ~/.claude/skills/premium-ui-motion
+```
+
+Or use the browser: open the repository, **Code → Download ZIP**,
+extract it, rename the extracted folder to `premium-ui-motion`, and move
+it into your agent's skills directory from the paths above.
+
 ### Update
 
 ```bash
