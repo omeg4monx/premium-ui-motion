@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">like instantly, revert on failure</text>
+<circle cx="160" cy="85" r="22" fill="#f87171"><animate attributeName="r" values="14;28;22;22" dur="1.6s" repeatCount="indefinite"/><animate attributeName="fill" values="#969eb0;#f87171;#f87171;#969eb0" dur="1.6s" repeatCount="indefinite"/></circle><text x="200" y="92" font-family="system-ui" fill="#ebeff5">128 -> 129 -> 128</text>
+</svg>

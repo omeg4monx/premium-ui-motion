@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">price changed</text>
+<rect x="60" y="70" width="240" height="50" rx="10" fill="#262a3a"><animate attributeName="fill" values="#262a3a;#fbbf24;#262a3a;#262a3a" dur="1.6s" repeatCount="indefinite"/></rect><text x="80" y="100" font-family="system-ui" fill="#ebeff5">Rp 149.000 -> 129.000</text>
+</svg>

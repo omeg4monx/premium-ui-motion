@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">FAB opens into menu</text>
+<rect x="280" y="130" width="40" height="40" rx="20" fill="#34d399"><animate attributeName="x" values="280;190;190" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="130;60;60" dur="1.6s" repeatCount="indefinite"/><animate attributeName="width" values="40;130;130" dur="1.6s" repeatCount="indefinite"/><animate attributeName="height" values="40;110;110" dur="1.6s" repeatCount="indefinite"/></rect><text x="205" y="95" font-family="system-ui" fill="#12141c" opacity="0"><animate attributeName="opacity" values="0;0;1" dur="1.6s" repeatCount="indefinite"/>Photo / File / Note</text>
+</svg>

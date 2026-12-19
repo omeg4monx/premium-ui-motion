@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">tab indicator slides</text>
+<text x="55" y="90" font-family="system-ui" fill="#ebeff5">Home</text><text x="155" y="90" font-family="system-ui" fill="#ebeff5">Search</text><text x="255" y="90" font-family="system-ui" fill="#ebeff5">Profile</text><rect x="50" y="105" width="60" height="5" rx="3" fill="#34d399"><animateTransform attributeName="transform" type="translate" values="0 0;200 0;200 0" dur="1.6s" repeatCount="indefinite"/></rect>
+</svg>

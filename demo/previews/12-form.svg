@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">gentle error, input kept</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-4 0;4 0;0 0;0 0" dur="1.6s" repeatCount="indefinite"/><rect x="60" y="70" width="240" height="42" rx="10" fill="#12141c" stroke="#f87171" stroke-width="2"/><text x="75" y="97" font-family="system-ui" fill="#ebeff5">not-an-email</text></g><text x="60" y="140" font-family="system-ui" fill="#f87171" opacity="0"><animate attributeName="opacity" values="0;1;1" dur="1.6s" repeatCount="indefinite"/>Enter a valid email</text>
+</svg>

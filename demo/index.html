@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium UI Motion — interactive demo</title>
+<style>
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
+--dur-fast:150ms;--dur-base:250ms;--dur-slow:300ms;--stagger:50ms;--press:.96;--rise:12px;
+--bg:#12141c;--card:#262a3a;--acc:#34d399;--txt:#ebeff5;--mut:#969eb0}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;background:var(--bg);color:var(--txt);padding:24px}
+h1{font-size:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:16px;min-height:170px}
+button{background:var(--acc);border:0;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;
+transition:transform var(--dur-fast) var(--ease-spring)}
+button:active{transform:scale(var(--press))}
+.item{background:#171a24;border-radius:10px;padding:10px;margin:8px 0;opacity:0}
+.play .item{animation:rise var(--dur-base) var(--ease-out) both;animation-delay:calc(var(--i)*var(--stagger))}
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:none}}
+.menu{transform-origin:top left;transform:scale(.96);opacity:0;pointer-events:none;background:#171a24;
+border-radius:12px;padding:12px;margin-top:10px;transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out)}
+.menu.open{transform:none;opacity:1;pointer-events:auto}
+.tabs{position:relative;display:flex;gap:24px}.tabs span{cursor:pointer;padding:6px 2px}
+.ind{position:absolute;bottom:0;height:3px;width:52px;background:var(--acc);border-radius:3px;
+transition:transform var(--dur-base) var(--ease-out)}
+.sheet{transform:translateY(120%);background:#171a24;border-radius:16px 16px 0 0;padding:16px;margin-top:12px;
+transition:transform var(--dur-slow) var(--ease-out)}.sheet.open{transform:none}
+.skel{height:18px;border-radius:8px;background:#3a405a;margin:10px 0;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<h1>Premium UI Motion — interactive demo</h1>
+<p>Click things. Every motion uses the skill tokens: ease-out, 50 ms stagger,
+0.96 press, 150–300 ms, trigger-origin menus. Animated previews for all
+25 techniques are in the README.</p>
+<div class="grid">
+<section class="card"><h3>Press feedback (Rule 3)</h3><button>Press and hold me</button>
+<p>Scales to 0.96 on pointer-down, springs back.</p></section>
+<section class="card" id="listCard"><h3>Stagger (Rule 2)</h3><button onclick="replay()">Replay list</button>
+<div class="item" style="--i:0">First</div><div class="item" style="--i:1">Second</div>
+<div class="item" style="--i:2">Third</div><div class="item" style="--i:3">Fourth</div></section>
+<section class="card"><h3>Trigger-origin menu (Rule 5)</h3>
+<button onclick="document.getElementById('m').classList.toggle('open')">Menu</button>
+<div class="menu" id="m">Grows from the button, not screen center.</div></section>
+<section class="card"><h3>Sliding indicator (Technique 7)</h3>
+<div class="tabs"><span onclick="moveInd(0)">Home</span><span onclick="moveInd(1)">Search</span>
+<span onclick="moveInd(2)">Profile</span><div class="ind" id="ind"></div></div></section>
+<section class="card"><h3>Bottom sheet (Technique 8)</h3>
+<button onclick="document.getElementById('s').classList.toggle('open')">Open sheet</button>
+<div class="sheet" id="s">Rises from its own edge in 300 ms ease-out.</div></section>
+<section class="card"><h3>Loading skeleton (Technique 11)</h3>
+<div id="load"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<button onclick="finishLoad()">Finish loading</button></section>
+</div>
+<script>
+function replay(){const c=document.getElementById('listCard');c.classList.remove('play');void c.offsetWidth;c.classList.add('play')}
+function moveInd(i){document.getElementById('ind').style.transform=`translateX(${i*76}px)`}
+function finishLoad(){document.getElementById('load').innerHTML='<p>Content swapped in, zero layout jump.</p>'}
+replay();
+</script></body></html>

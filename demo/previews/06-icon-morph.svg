@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">play -> pause morph</text>
+<polygon points="160,60 160,130 220,95" fill="#34d399"><animate attributeName="opacity" values="1;0;0" dur="1.6s" repeatCount="indefinite"/></polygon><rect x="155" y="62" width="15" height="66" rx="4" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;1;1" dur="1.6s" repeatCount="indefinite"/></rect><rect x="188" y="62" width="15" height="66" rx="4" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;1;1" dur="1.6s" repeatCount="indefinite"/></rect>
+</svg>

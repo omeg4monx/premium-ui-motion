@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+<rect width="360" height="200" fill="#12141c"/>
+<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">fade through</text>
+<rect x="80" y="60" width="200" height="90" rx="12" fill="#262a3a"><animate attributeName="opacity" values="1;0;0" dur="1.6s" repeatCount="indefinite"/></rect><rect x="80" y="60" width="200" height="90" rx="12" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;0;1" dur="1.6s" repeatCount="indefinite"/></rect>
+</svg>
