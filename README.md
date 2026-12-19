@@ -4,7 +4,7 @@ An agent skill (open Agent Skills format) that makes website and mobile
 interfaces feel premium through motion: five core rules plus a
 15-technique library.
 
-Version 3.0.0. Model-agnostic, agent-agnostic, stack-agnostic. No library
+Version 3.1.0. Model-agnostic, agent-agnostic, stack-agnostic. No library
 or network access required.
 
 ## Core rules
@@ -20,7 +20,9 @@ or network access required.
 `references/techniques.md` covers shared element / container transform,
 shared axis, fade through, FLIP layout animation, optimistic UI, icon
 state morphs, sliding indicators, choreography hierarchy, haptics,
-gesture physics, perceived performance, form microinteractions, change
+gesture physics, perceived performance and the full loading system
+(escalation by elapsed time, button states, timeout, retry, offline),
+form microinteractions, change
 highlighting, scroll behavior, and data transitions. Agents load it only
 when a task touches one of those techniques.
 

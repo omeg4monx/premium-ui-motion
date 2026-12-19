@@ -162,7 +162,14 @@ own documentation and map these values onto it.
   with assistive technology. Reduced motion removes momentum overshoot;
   the element settles directly.
 
-## 11. Perceived performance
+## 11. Perceived performance and the loading system
+
+Loading is a state machine, not a spinner. Every wait has a scope, an
+escalation ladder by elapsed time, and a guaranteed exit: content,
+progress with a way out, or an honest error. An indicator that can spin
+forever is a bug.
+
+### Reserve space first
 
 - Reserve final layout before content arrives: aspect-ratio placeholders
   for media, skeleton blocks matching real content shape. Zero layout
@@ -170,15 +177,99 @@ own documentation and map these values onto it.
 - Blur-up images: show a tiny blurred placeholder in the reserved space,
   crossfade to the sharp image over base duration when loaded. No pop, no
   reflow.
-- Loader timing: show nothing for waits under about 300 ms; a flashed
-  spinner is worse than none. Skeleton for predictable structure,
-  determinate progress when progress is truly known, spinner only for
-  short unpredictable waits. Never show a fake percentage.
+- Skeleton the content, not the container: cards, headers, and chrome
+  render for real; only the unknown text, media, and values skeleton.
+  Skeleton blocks are never focusable, clickable, or announced as content.
 - Prefetch on intent (hover, focus, viewport approach) where the platform
   allows, respecting data-saver and metered-connection signals. Prefetch
   is invisible; if it fails, nothing breaks.
-- Keep the previous content visible during refresh with a subtle updating
-  indicator instead of blanking the screen.
+
+### Escalation ladder by elapsed time
+
+Feedback is immediate; indicators are delayed. The tapped control reacts
+within about 100 ms (press state, selected state), but no loader appears
+for waits under about 300 ms; a flashed spinner is worse than none. Once
+an indicator shows, keep it visible at least about 400 ms so it does not
+flicker off.
+
+- Under ~300 ms: nothing beyond the immediate press/selection feedback.
+- ~300 ms to ~5 s: skeleton for predictable structure, spinner or loading
+  indicator for short unpredictable waits, scoped to the region loading.
+- ~5 s: add words. Say what is happening ("Loading your results"), not
+  just that something is. Switch indeterminate to determinate the moment
+  real progress becomes known; never show a fake percentage.
+- ~10 s: attention is leaving. Show honest progress (percent, steps, or
+  items done) when measurable, an estimate only when it can be kept, and
+  a way out: cancel, navigate away while it continues in background, or
+  both. A bare spinner past this point reads as a hang.
+- Deadline: every operation has one, set by the product, not by hope.
+  When it passes, the wait ends in the failure path below, never in more
+  spinning. Skeleton screens also expire into this path; grey blocks are
+  a promise that content is coming, and a broken promise becomes an
+  error state with words and a next step.
+
+### Scope: smallest region, one indicator
+
+- Load the smallest region that is actually waiting: a card, a list, a
+  button. Full-screen blocking loaders only when nothing on screen is
+  usable without the result.
+- One indicator per group. Ten loading items get one shared indicator or
+  skeletons, never ten spinners; several spinners read as several
+  unrelated problems.
+- Do not mix skeletons and spinners in the same view for the same wait.
+- Keep previous content visible during refresh with a subtle updating
+  indicator instead of blanking the screen. Stale content with an honest
+  "updating" mark beats an empty screen, and label data as stale when
+  its age could mislead.
+- Long operations (upload, export, conversion) move to the background
+  with progress the user can revisit, plus a completion signal; they do
+  not hold the current screen hostage.
+
+### Action and button loading
+
+- The control that started the work carries the state: keep its size and
+  position, swap its icon for a small spinner or morph its label to the
+  in-progress verb ("Saving"), and mark it busy for assistive tech.
+- Prevent duplicate submission by state, not by freezing the interface:
+  the triggering control stops accepting repeats, unrelated controls
+  keep working, and cancel stays available when the operation is truly
+  cancellable.
+- Success confirms briefly in place (check morph, saved label) before
+  navigating or reverting; failure returns the control to its ready
+  state with the error next to it, input intact.
+- Never fake completion: irreversible outcomes (payment, final submit)
+  show confirmed only after the server confirms, however long the
+  spinner ran.
+
+### Failure, timeout, retry, offline
+
+- Failure replaces the loader in the same region: what failed in plain
+  words, whether anything was saved, and the next step. Preserve all
+  user input; an error never costs the user their work.
+- Retry is explicit and safe: offer it where the failure happened.
+  Automatic retry only for idempotent reads, with backoff, jitter, and
+  a capped attempt count that ends in the manual path. Never auto-retry
+  a non-idempotent action into a duplicate.
+- Offline is a state, not an error surprise: say the device is offline,
+  keep cached content readable, and queue only actions that are safe to
+  replay, labeled as queued until they truly sync. On reconnect, sync
+  visibly and surface conflicts instead of silently overwriting.
+- Partial failure loads what succeeded and marks what did not, with a
+  scoped retry for the failed part; one broken widget never blanks a
+  working screen.
+
+### Accessibility and motion
+
+- Announce loading once, politely, with what is loading; announce
+  completion or failure once. Never stream percentages to a live region;
+  milestones at most.
+- Busy regions expose their busy state programmatically and keep focus
+  where the user left it; arriving content never steals focus or scroll.
+- Under reduced motion, shimmer and spinner rotation stop or become
+  static text/state; the words carry the meaning alone.
+- Progress moves only forward and matches reality. If an estimate must
+  be shown, err conservative; a bar that stalls at 99% teaches users
+  that every indicator lies.
 
 ## 12. Form microinteractions
 

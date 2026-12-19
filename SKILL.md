@@ -1,9 +1,9 @@
 ---
 name: premium-ui-motion
-description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, gesture physics, haptics, and scroll behavior. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
+description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, and scroll behavior. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   source: "whys.ux reel DhBDu25Cs8j, Cheap vs premium"
 ---
 
@@ -251,8 +251,10 @@ it inherits every rule, token, and guardrail in this file.
 - Optimistic UI with rollback and undo, icon state morphs, and sliding
   indicators for component feedback.
 - Choreography hierarchy, haptics, and gesture physics for feel.
-- Perceived performance, form microinteractions, change highlighting,
-  scroll behavior, and data transitions for product surfaces.
+- Perceived performance and the full loading system (escalation by
+  elapsed time, button states, timeout, retry, offline), form
+  microinteractions, change highlighting, scroll behavior, and data
+  transitions for product surfaces.
 
 Expressive effects such as parallax, tilt, magnetic hover, animated
 gradients, and confetti stay gated to expressive surfaces only, as the
@@ -315,6 +317,9 @@ screens.
       shared element, shared axis, or fade through, with a clean fallback.
 - [ ] Optimistic updates roll back calmly on failure, and irreversible
       outcomes are never faked as confirmed.
+- [ ] Loading escalates with elapsed time, stays scoped to the smallest
+      region, and every wait ends in content, progress with a way out,
+      or an honest error with retry; no infinite spinner.
 - [ ] Gestures inherit velocity, snap predictably, and have a
       non-gesture alternative; haptics are meaningful and optional.
 
