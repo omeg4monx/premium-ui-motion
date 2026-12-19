@@ -28,6 +28,17 @@ when a task touches one of those techniques.
 
 ## Demo: one example per technique
 
+![TokoKita real-case demo preview](demo/previews/00-tokokita-hero.svg)
+
+> GitHub README cannot run JavaScript, so the interactive demo cannot be
+> embedded or executed here; clicking an HTML file in the repo only shows its
+> source. The animated previews in this README are the in-README display.
+> To click through the real demo, enable GitHub Pages once
+> (Settings -> Pages -> Deploy from a branch -> `main` -> `/docs`), then open
+> https://omeg4monx.github.io/premium-ui-motion/ . Note: Pages on a private
+> repository needs a paid GitHub plan, and the published site is public
+> unless your plan offers Pages access control.
+
 Each technique with an animated result preview, a concrete scenario, and snippet. For the real thing, open [demo/index.html](demo/index.html) in a browser: a working mini storefront (TokoKita) with realistic products, prices, cart, checkout, orders, sales chart, wishlist drag-reorder, seller chat, theme toggle, and a guided tour, each section labeled with the techniques it uses. The previews below are simplified illustrations; the demo page is the real-case behavior. Full rules in
 [references/techniques.md](references/techniques.md), same examples in
 [references/examples.md](references/examples.md).

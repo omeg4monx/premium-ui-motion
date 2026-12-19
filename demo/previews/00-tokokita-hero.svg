@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="system-ui,sans-serif">
+<rect width="720" height="420" rx="18" fill="#f4f6f8"/>
+<rect width="720" height="58" fill="#ffffff"/>
+<text x="24" y="37" font-size="21" font-weight="800" fill="#14201a">Toko<tspan fill="#0e9f6e">Kita</tspan></text>
+<rect x="150" y="14" width="360" height="32" rx="10" fill="#f4f6f8" stroke="#e3e9e5"/>
+<text x="166" y="35" font-size="13" fill="#66736c">Cari kopi, sepatu, skincare…</text>
+<rect x="560" y="14" width="136" height="32" rx="10" fill="#0e9f6e"/>
+<text x="582" y="35" font-size="13" font-weight="700" fill="#ffffff">Keranjang (2)</text>
+<rect x="24" y="76" width="672" height="64" rx="16" fill="#0e9f6e">
+<animate attributeName="opacity" values="0;1;1" keyTimes="0;.12;1" dur="4s" repeatCount="indefinite"/></rect>
+<text x="48" y="104" font-size="19" font-weight="800" fill="#ffffff">Flash Sale · Gratis ongkir se-Jawa</text>
+<text x="48" y="126" font-size="13" fill="#d9f7e8">Min. belanja Rp50.000 · berakhir 23.59</text>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 16;0 0;0 0" keyTimes="0;.18;1" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;1;1" keyTimes="0;.18;1" dur="4s" repeatCount="indefinite"/>
+<rect x="24" y="160" width="210" height="190" rx="16" fill="#ffffff" stroke="#e3e9e5"/>
+<rect x="38" y="174" width="182" height="86" rx="12" fill="#f3e5d8"/>
+<text x="112" y="232" font-size="44">☕</text>
+<text x="38" y="288" font-size="14" font-weight="700" fill="#14201a">Kopi Arabika Gayo 200g</text>
+<text x="38" y="312" font-size="15" font-weight="800" fill="#14201a">Rp98.000</text>
+<text x="38" y="334" font-size="12" fill="#f59e0b">★ 4,9</text><text x="86" y="334" font-size="12" fill="#66736c">terjual 12,4rb</text>
+</g>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 16;0 16;0 0;0 0" keyTimes="0;.06;.24;1" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.06;.24;1" dur="4s" repeatCount="indefinite"/>
+<rect x="255" y="160" width="210" height="190" rx="16" fill="#ffffff" stroke="#e3e9e5"/>
+<rect x="269" y="174" width="182" height="86" rx="12" fill="#e0ecff"/>
+<text x="343" y="232" font-size="44">👟</text>
+<text x="269" y="288" font-size="14" font-weight="700" fill="#14201a">Sepatu Lari AeroRun</text>
+<text x="269" y="312" font-size="15" font-weight="800" fill="#14201a">Rp376.000</text>
+<text x="269" y="334" font-size="12" fill="#f59e0b">★ 4,8</text><text x="317" y="334" font-size="12" fill="#66736c">terjual 8,1rb</text>
+</g>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 16;0 16;0 0;0 0" keyTimes="0;.12;.3;1" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.12;.3;1" dur="4s" repeatCount="indefinite"/>
+<rect x="486" y="160" width="210" height="190" rx="16" fill="#ffffff" stroke="#e3e9e5"/>
+<rect x="500" y="174" width="182" height="86" rx="12" fill="#ffe4ec"/>
+<text x="574" y="232" font-size="44">🧴</text>
+<text x="500" y="288" font-size="14" font-weight="700" fill="#14201a">Serum Vitamin C 20ml</text>
+<rect x="500" y="296" width="110" height="24" rx="6" fill="#fef3c7">
+<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.55;.65;1" dur="4s" repeatCount="indefinite"/></rect>
+<text x="500" y="312" font-size="15" font-weight="800" fill="#14201a">Rp119.000</text>
+<text x="500" y="334" font-size="12" fill="#f59e0b">★ 4,9</text><text x="548" y="334" font-size="12" fill="#66736c">terjual 31rb</text>
+</g>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 70;0 70;0 0;0 0" keyTimes="0;.68;.8;1" dur="4s" repeatCount="indefinite"/>
+<rect x="210" y="356" width="300" height="44" rx="14" fill="#14201a"/>
+<text x="238" y="384" font-size="14" fill="#ffffff">✓ Masuk keranjang · Total Rp486.000</text>
+</g>
+</svg>
