@@ -3,8 +3,8 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, and scroll behavior. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.1.0"
-  source: "whys.ux reel DhBDu25Cs8j, Cheap vs premium"
+  version: "3.2.0"
+  source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
 # Premium UI Motion
@@ -63,6 +63,10 @@ connects results to their cause, and guides the eye. Nothing else.
   do not move at constant speed, so constant speed reads as cheap.
   Web default: `cubic-bezier(0.16, 1, 0.3, 1)`. Use the closest platform
   equivalent elsewhere.
+- Pick the curve by lifecycle, not habit: entering elements decelerate
+  (ease-out), exiting elements accelerate away (ease-in), and elements
+  that stay on screen while moving or morphing use the standard
+  ease-in-out. One curve for everything reads as a template.
 - Reserve linear timing for truly constant-rate motion only: progress
   bars, timers, spinner rotation.
 - Exit faster than you enter, about 70 percent of the matching enter
@@ -101,12 +105,18 @@ connects results to their cause, and guides the eye. Nothing else.
 
 - Standard transitions finish in 200-300 ms. One second makes the user
   wait for the animation instead of for data.
-- Use 150 ms for press, hover, and small status changes; 250 ms for
-  dropdowns, tabs, toasts, fades, and page transitions; 300 ms for modals
-  and bottom sheets.
-- Treat 400 ms as the hard ceiling. Longer is allowed only for a
-  deliberate, skippable moment such as a result celebration or a count-up
-  capped at 600 ms, never where the user is trying to work.
+- Scale duration with size, distance, and frequency. Micro feedback
+  (hover, toggle, checkbox, selection) gets about 100 ms; press and small
+  status changes 150 ms; dropdowns, tabs, toasts, and fades 250 ms;
+  modals, bottom sheets, and page transitions 300 ms. The more often the
+  user sees an animation, the shorter and subtler it must be; frequent
+  interactions may need no added motion at all where the platform
+  already animates them.
+- Treat 400 ms as the ceiling for standard surfaces. Up to 500 ms is
+  allowed only for a full-screen or hero transition on an expressive
+  surface, and longer only for a deliberate, skippable moment such as a
+  result celebration or a count-up capped at 600 ms, never where the
+  user is trying to work.
 - Never block input while an animation runs. The user can tap, scroll,
   type, or navigate away at any point, and a new action interrupts or
   retargets the running animation cleanly from its current state.
@@ -136,7 +146,10 @@ durations and curves always drift apart.
 ```css
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 100ms;
   --dur-fast: 150ms;
   --dur-base: 250ms;
   --dur-slow: 300ms;
@@ -150,6 +163,9 @@ durations and curves always drift apart.
 
 - Translate the same values into the target stack's theme, constants file,
   or prototype settings. Values stay identical when syntax changes.
+- Where the system supports it, name semantic tokens by role
+  (popup-enter, sheet-exit, list-reveal) bundling duration, easing, and
+  properties, so components pick a behavior instead of three raw values.
 - If the project already has tokens, adjust their values to this scale
   instead of creating a parallel set.
 - On platforms with physics springs instead of easing curves, map the
@@ -194,6 +210,12 @@ durations and curves always drift apart.
   platform-managed animation so cleanup is automatic.
 - Cap concurrent animations. If many elements animate at once, shorten or
   drop the least important ones instead of letting frames drop.
+- Protect interaction responsiveness: feedback for a tap, click, or key
+  press paints immediately, and animation code never holds the main
+  thread in long tasks that delay the next paint. Prefer
+  platform/compositor-driven animation over per-frame script; scripted
+  vector or canvas animation gets a size and CPU budget and a static
+  fallback.
 - Pause or stop offscreen and background animation: hidden tabs, covered
   screens, and elements outside the viewport do not animate. No infinite
   animation runs where nobody can see it.
@@ -205,7 +227,15 @@ durations and curves always drift apart.
 
 - Respect the reduced-motion setting on every platform. When it is on,
   remove stagger, spring overshoot, press scaling, parallax, and
-  count-ups; fall back to instant changes or fades of at most 100 ms.
+  count-ups; swap slide and zoom transitions for fades of at most
+  100 ms instead of hard cuts, tighten springs to no bounce, and keep
+  direct-manipulation tracking, which the user controls. Reduce motion
+  at the edges of the field of view first.
+- Anything that moves, blinks, scrolls, or auto-updates on its own for
+  more than five seconds beside other content gets a visible pause,
+  stop, or hide control, reachable by keyboard, or stops by itself
+  within five seconds and holds a static end state. Autoplay is opt-in,
+  never a surprise.
 - Never flash content more than three times per second.
 - Keep keyboard focus visible at all times. Motion never moves, hides, or
   delays the focus indicator, and focus order follows the visual order
@@ -301,8 +331,12 @@ screens.
       appearance only.
 - [ ] Every tappable element gives 0.96 press feedback on touch-down with
       a spring return, touch target unchanged.
-- [ ] Every standard transition finishes in 200-300 ms; nothing exceeds
-      400 ms outside a skippable celebration.
+- [ ] Durations scale with size and frequency: micro feedback about
+      100 ms, standard transitions 200-300 ms, nothing over 400 ms on
+      standard surfaces or 500 ms for an expressive full-screen moment.
+- [ ] Autoplaying or looping motion over five seconds can be paused,
+      stopped, or hidden, or stops itself; easing matches lifecycle
+      (decelerate in, accelerate out, standard on screen).
 - [ ] Every menu, popover, and sheet originates from its trigger or its
       own edge; only centered modals scale from 0.96.
 - [ ] Only transform and opacity animate; frame rate holds on the weakest
@@ -323,11 +357,16 @@ screens.
 - [ ] Gestures inherit velocity, snap predictably, and have a
       non-gesture alternative; haptics are meaningful and optional.
 
-## Source
+## Sources
 
-The five rules come from the @whys.ux reel "Cheap vs premium"
+The five rules start from the @whys.ux reel "Cheap vs premium"
 (https://www.instagram.com/reel/DhBDu25Cs8j/): ease-out not linear, 50 ms
 stagger, 0.96 press with spring return, 200-300 ms durations, and menus
-growing from the tapped trigger. The token system, lifecycle, accessibility,
-and verification practice around them is the standard built on top. Credit
-the source when presenting this method as learned material.
+growing from the tapped trigger. Every rule was then checked against
+industry design systems and research, and adjusted where they disagreed:
+easing by lifecycle, duration scaled by size and frequency, autoplay
+control, and reduced-motion swaps come from that check, not the reel.
+[The evidence map](references/evidence.md) lists each source, what it
+supports, and which exact values are this skill's synthesis rather than
+any one system's constants. Credit the reel when presenting the five
+rules as learned material.

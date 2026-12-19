@@ -4,7 +4,7 @@ An agent skill (open Agent Skills format) that makes website and mobile
 interfaces feel premium through motion: five core rules plus a
 15-technique library.
 
-Version 3.1.0. Model-agnostic, agent-agnostic, stack-agnostic. No library
+Version 3.2.0. Model-agnostic, agent-agnostic, stack-agnostic. No library
 or network access required.
 
 ## Core rules
@@ -144,9 +144,14 @@ automatically when a request matches the description. The bundled
 `README.md` inside the installed folder is harmless; agents read
 `SKILL.md`.
 
-## Source
+## Sources
 
-The five core rules come from the @whys.ux reel "Cheap vs premium"
-(https://www.instagram.com/reel/DhBDu25Cs8j/). The token system,
-technique library, accessibility, lifecycle, and verification practice
-around them is the standard built on top.
+The five core rules start from the @whys.ux reel "Cheap vs premium"
+(https://www.instagram.com/reel/DhBDu25Cs8j/), then every rule was
+cross-checked against industry design systems and research: Material
+Design 3, Apple HIG, IBM Carbon, Microsoft Fluent 2, Atlassian,
+Shopify Polaris, GitHub Primer, Nielsen Norman Group, WCAG 2.2,
+web.dev, Android predictive back, and Airbnb's Lottie engineering.
+[references/evidence.md](references/evidence.md) maps each source to
+what it supports, where the check changed the skill, and which exact
+values are synthesis rather than any one system's constants.

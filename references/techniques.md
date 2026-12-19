@@ -161,6 +161,12 @@ own documentation and map these values onto it.
 - Every gesture has a non-gesture alternative (button, menu) and works
   with assistive technology. Reduced motion removes momentum overshoot;
   the element settles directly.
+- Preview before commit: navigation and dismissal gestures show where
+  they lead while the finger moves (the surface scales or shifts toward
+  its destination past a commit threshold), and releasing before the
+  threshold cancels cleanly back to the exact prior state. Never trap
+  the user in a half-committed transition, and keep custom drag targets
+  out of system gesture areas at screen edges.
 
 ## 11. Perceived performance and the loading system
 
@@ -346,4 +352,7 @@ Parallax, scroll-driven storytelling, 3D tilt, magnetic hover, animated
 gradients, vector empty-state animation, and confetti belong only on
 expressive surfaces, never on standard or task-critical screens, never
 under reduced motion, and only when they pass the purpose test. They are
-seasoning, not structure; when in doubt, leave them out.
+seasoning, not structure; when in doubt, leave them out. Vector and
+illustration animation additionally gets a file-size and CPU budget, a
+platform/compositor renderer where available, a pause control when it
+loops beside content, and a static frame that carries the same meaning.
