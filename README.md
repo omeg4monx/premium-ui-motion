@@ -30,6 +30,20 @@ Copy this folder into your agent's skills directory as
 `premium-ui-motion/`, or point your agent at `SKILL.md`. The folder name
 must stay `premium-ui-motion` to match the skill name.
 
+| Agent | Project scope | Personal scope |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/premium-ui-motion/` | `~/.claude/skills/premium-ui-motion/` |
+| Codex | `.agents/skills/premium-ui-motion/` | `~/.agents/skills/premium-ui-motion/` |
+| Antigravity | `.agents/skills/premium-ui-motion/` | `~/.gemini/config/skills/premium-ui-motion/` |
+| OMP (oh-my-pi) | `.omp/skills/premium-ui-motion/` | `~/.omp/agent/skills/premium-ui-motion/` |
+
+The skill uses only the open Agent Skills frontmatter fields (`name`,
+`description`, `compatibility`, `metadata`), so the same folder works in
+all four without edits. Invocation differs per agent: `/premium-ui-motion`
+in Claude Code and Antigravity, `$premium-ui-motion` in Codex,
+`/skill:premium-ui-motion` in OMP. Every agent also activates it
+automatically when a request matches the description.
+
 ## Source
 
 The five core rules come from the @whys.ux reel "Cheap vs premium"
