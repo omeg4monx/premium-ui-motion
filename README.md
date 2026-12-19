@@ -32,13 +32,13 @@ when a task touches one of those techniques.
 
 > **Live demo (click the preview above):**
 > https://omeg4monx.github.io/premium-ui-motion-demo/ — a working
-> TokoKita storefront exercising the techniques. GitHub README cannot run
+> Senja Seduh coffee-shop page exercising the techniques. GitHub README cannot run
 > JavaScript, so the interactive demo lives in the public
 > [premium-ui-motion-demo](https://github.com/omeg4monx/premium-ui-motion-demo)
 > repository via GitHub Pages; the animated previews here are the
 > in-README display.
 
-Each technique with an animated result preview, a concrete scenario, and snippet. For the real thing, open [demo/index.html](demo/index.html) in a browser: a working mini storefront (TokoKita) with realistic products, prices, cart, checkout, orders, sales chart, wishlist drag-reorder, seller chat, theme toggle, and a guided tour, each section labeled with the techniques it uses. The previews below are simplified illustrations; the demo page is the real-case behavior. Full rules in
+Each technique with an animated result preview, a concrete scenario, and snippet. For the real thing, open [demo/index.html](demo/index.html) in a browser: Senja Seduh, a coffee-shop design built mobile-first and responsive (bottom bar on phones, desktop nav from 900px) with signature menu order sheet, category menu, Seduh Club stamps, reservation validation and loading, pickup ordering, FAQ accordion, and scroll reveal. The previews below are simplified illustrations; the demo page is the real-case behavior. Full rules in
 [references/techniques.md](references/techniques.md), same examples in
 [references/examples.md](references/examples.md).
 
