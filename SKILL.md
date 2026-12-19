@@ -3,7 +3,7 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, scroll behavior, view transitions, drag and reorder, carousels, hover intent, and theme transitions. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
@@ -251,7 +251,10 @@ durations and curves always drift apart.
    amount of motion on a dashboard is the wrong amount on a checkout.
 3. Audit against the five classic failures: linear easing, lists appearing
    all at once, tappable elements with no press feedback, durations near
-   one second, menus opening from the center.
+   one second, menus opening from the center. When Python 3 is
+   available, run the bundled static checker first
+   (`scripts/check-motion.py <path>`, standard library only) and treat
+   its findings as review prompts, not proof.
 4. Fix tokens first, so one edit corrects every component that references
    them. Then fix components in order of user impact: press feedback,
    menus and sheets, lists, page transitions, decoration last.
@@ -294,6 +297,11 @@ Expressive effects such as parallax, tilt, magnetic hover, animated
 gradients, and confetti stay gated to expressive surfaces only, as the
 technique library states. They never enter standard or task-critical
 screens.
+
+No library or tool is a prerequisite for this skill. For what helps it
+work at maximum effect, and the narrow conditions that justify adding
+an animation library, load
+[the tooling reference](references/tooling.md).
 
 ## Examples
 

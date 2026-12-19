@@ -4,7 +4,7 @@ An agent skill (open Agent Skills format) that makes website and mobile
 interfaces feel premium through motion: five core rules plus a
 15-technique library.
 
-Version 3.3.0. Model-agnostic, agent-agnostic, stack-agnostic. No library
+Version 3.4.0. Model-agnostic, agent-agnostic, stack-agnostic. No library
 or network access required.
 
 ## Core rules
@@ -143,6 +143,18 @@ all four agents without edits. Every agent also activates it
 automatically when a request matches the description. The bundled
 `README.md` inside the installed folder is harmless; agents read
 `SKILL.md`.
+
+## Prerequisites
+
+None. No library, network access, or vendor tool is required; the
+skill works with platform animation primitives in any stack.
+Recommended for maximum effect: a way to run the real product at
+phone and desktop sizes, the OS/browser reduced-motion toggle, CPU
+throttling or a mid-range device profile, and Python 3 (standard
+library only) for the bundled static checker,
+`python3 scripts/check-motion.py <path>`. See
+[references/tooling.md](references/tooling.md) for the full list and
+the narrow conditions that justify adding an animation library.
 
 ## Sources
 
