@@ -1,0 +1,258 @@
+# Premium UI Motion — Technique Library (Tier 1)
+
+Load this reference only when the task touches one of these techniques.
+Every rule in the main SKILL.md still applies: the five core rules, one
+token set, transform and opacity only, interruption, reduced motion,
+lifecycle cleanup, and the purpose test. Durations below name the tokens
+from the main file (fast 150 ms, base 250 ms, slow 300 ms, exit-base
+175 ms, exit-slow 210 ms, stagger 50 ms, press-scale 0.96, rise 12 px).
+Never invent a platform API from memory; verify it in the target stack's
+own documentation and map these values onto it.
+
+## 1. Shared element / container transform
+
+- Use when the same object continues across screens: a card becomes its
+  detail page, a thumbnail becomes the full image, a button becomes the
+  sheet it opens. The shared element is the hero; everything else is
+  supporting cast.
+- Animate the shared element's position and size with transform, morph its
+  corner radius, and crossfade its inner content cleanly: outgoing content
+  fades out before incoming content fades in, never a long muddy overlap.
+- Duration: slow token for standard use, 400 ms hard maximum for a hero
+  moment on an expressive surface. Ease-out in, exit-slow in reverse.
+- Back navigation reverses the same path. Interruption retargets from the
+  current visual state.
+- Fallback when the platform cannot do it, the source element is gone, or
+  reduced motion is on: fade through (technique 3). Never fake it with a
+  long slide.
+- Reserve it for shallow hierarchies and hero moments. In deep navigation
+  stacks it becomes excessive; use shared axis instead.
+
+## 2. Shared axis transition
+
+- Use for related screens with a spatial or navigational relationship.
+  One axis per relationship, consistent in both directions.
+- X axis: peer content such as tabs or paged steps. Outgoing shifts
+  12-24 px against the travel direction and fades; incoming shifts in
+  from the travel direction and fades. Base duration, ease-out.
+- Y axis: vertical steps, expanding sections, or content that logically
+  sits below or above.
+- Z axis: hierarchy depth. Forward scales incoming from 0.96 with a fade;
+  back reverses it. No large zoom; depth is a hint, not a ride.
+- Mirror the axis in right-to-left layouts. The strictest screen class
+  present sets the intensity.
+
+## 3. Fade through
+
+- Use for unrelated content swaps with no spatial relationship: top-level
+  destinations, mailbox or account switching, unrelated tab content.
+- Sequence, do not overlap: outgoing fades out over exit-base, then
+  incoming fades in over base with a rise of at most the rise token.
+  A brief empty beat reads clean; simultaneous crossfade reads muddy.
+- Never use fade through where direction carries meaning; that is shared
+  axis territory.
+
+## 4. Layout animation (FLIP)
+
+- Use when layout itself changes: reorder, insert, delete, expand,
+  collapse, resize, filter results changing position. Object constancy is
+  the point: the user sees where each thing went.
+- Method, stack-agnostic: record each element's bounds (First), apply the
+  layout change (Last), transform each element back to its old bounds
+  (Invert), then animate the transform to none (Play) over base duration
+  with ease-out. Only transform and opacity ever animate.
+- Entering items fade and rise; leaving items fade over exit-base and
+  then release their space, so neighbors glide instead of jumping.
+- Cap simultaneous movers. In long lists animate only the visible items;
+  offscreen items change instantly.
+- Interruption re-measures from the current visual position. Clean up
+  measured references and observers on unmount; never retain detached
+  elements.
+- Accordion expand/collapse is this technique: animate the container with
+  transform-based techniques or the platform's size animation if it does
+  not force layout every frame on the weakest device; otherwise fade and
+  rise the revealed content and let height change instantly.
+
+## 5. Optimistic UI
+
+- Use for reversible, low-risk actions where success is the overwhelming
+  norm: like, save, follow, toggle, reorder, mark read, local selection.
+  Apply the expected state immediately, in the same frame as the press
+  feedback, then reconcile with the server.
+- On failure, roll back visibly but calmly: restore the prior state with a
+  base-duration transition, explain in one short message, and offer retry
+  or undo. Never silently keep a state the server rejected.
+- Prefer undo over confirmation dialogs for destructive-but-recoverable
+  actions: act, show a toast with undo for at least 4 seconds, commit
+  after.
+- Never fake confirmation for irreversible or high-stakes outcomes:
+  payments, final exam submission, account deletion, anything the user
+  must be able to trust as done. Those wait for real confirmation, with
+  honest progress meanwhile.
+- Guard against double submission by state, not by freezing the interface.
+
+## 6. Icon state morph
+
+- Use when an icon itself changes meaning: play/pause, menu/close,
+  plus/minus, eye/eye-off, check draw-in, like fill, expand chevron.
+- Morph the shape, rotate, or draw the stroke over fast duration with
+  ease-out or the spring token. One property family per morph; the icon
+  must read correctly at every intermediate frame, not melt.
+- Keep the touch target and accessible label in sync with the new state in
+  the same moment. Motion never lags the announced state.
+- Success check: stroke draws in over base duration, then rests. No loop,
+  no bounce repeat. Under reduced motion, swap instantly.
+
+## 7. Sliding indicator
+
+- Use for tabs, segmented controls, bottom navigation, and nav underlines:
+  one indicator element glides to the active item instead of each item
+  fading its own highlight.
+- Animate transform only: translate to the active item's position and
+  scale to its size, origin anchored so scaling does not drift. Base
+  duration, ease-out; spring token only on expressive surfaces.
+- Re-measure on resize, orientation change, and font load; clean up the
+  observer on unmount. If measurement fails, fall back to a static
+  indicator on the active item, never a misplaced one.
+- During a swipe between pages, the indicator follows the swipe progress
+  one-to-one and settles with the page.
+
+## 8. Choreography hierarchy
+
+- One primary mover per transition. Supporting elements follow with at
+  most one stagger step (50 ms) of delay, in reading order, moving along
+  the same primary axis. Independent directions read as chaos.
+- Overlap enter and exit only slightly for related content (shared axis);
+  sequence them cleanly for unrelated content (fade through). Never let
+  two text blocks sit half-transparent on top of each other.
+- Persistent chrome (headers, tab bars) stays still or fades; it does not
+  join every transition. Only the hero element persists across screens.
+- Attention budget: if everything moves, nothing is emphasized. The
+  element the user must notice next moves first or most; the rest is
+  quieter, later, or still.
+
+## 9. Haptic feedback (mobile)
+
+- Sync haptics to visual feedback for meaningful, user-initiated events
+  only: selection tick on detents and toggles, light impact on snap,
+  distinct success and error patterns on confirmed outcomes.
+- Never vibrate on scroll, on every tap, or for decoration. Respect the
+  platform haptic setting and the user's in-app preference; absence of
+  haptics must never remove information, so pair every haptic with a
+  visual state change.
+- Keep patterns short and distinguishable. If the platform offers only
+  coarse vibration, use it sparingly or not at all; a buzz is not a tick.
+
+## 10. Gesture physics
+
+- Direct manipulation first: the element tracks the finger one-to-one,
+  respecting the grab offset, with continuous feedback during the gesture,
+  not only at the end.
+- On release, inherit the finger's velocity. Project momentum to predict
+  the resting point, then settle with the spring token to the nearest
+  snap point (bottom sheet detents, carousel pages, swipe actions).
+- At boundaries, resist with rubber-banding: movement continues past the
+  limit at a diminishing rate, then springs back. Hard stops feel broken;
+  free overscroll feels loose.
+- Swipe-to-dismiss or swipe actions trigger on distance or velocity,
+  whichever comes first, reveal the action progressively while swiping,
+  and offer undo after. Destructive swipe actions never fire on a slow,
+  ambiguous drag.
+- Every gesture has a non-gesture alternative (button, menu) and works
+  with assistive technology. Reduced motion removes momentum overshoot;
+  the element settles directly.
+
+## 11. Perceived performance
+
+- Reserve final layout before content arrives: aspect-ratio placeholders
+  for media, skeleton blocks matching real content shape. Zero layout
+  shift is the baseline; content never pushes what the user is reading.
+- Blur-up images: show a tiny blurred placeholder in the reserved space,
+  crossfade to the sharp image over base duration when loaded. No pop, no
+  reflow.
+- Loader timing: show nothing for waits under about 300 ms; a flashed
+  spinner is worse than none. Skeleton for predictable structure,
+  determinate progress when progress is truly known, spinner only for
+  short unpredictable waits. Never show a fake percentage.
+- Prefetch on intent (hover, focus, viewport approach) where the platform
+  allows, respecting data-saver and metered-connection signals. Prefetch
+  is invisible; if it fails, nothing breaks.
+- Keep the previous content visible during refresh with a subtle updating
+  indicator instead of blanking the screen.
+
+## 12. Form microinteractions
+
+- Floating labels move with transform (translate and scale) over fast
+  duration; the label never overlaps entered text and stays readable at
+  large text sizes. If space is tight, a static label above the field
+  beats a clever one.
+- Validation appears inline, next to the field, fading and rising by at
+  most the rise token, with icon and text, never color alone. Reserve or
+  smoothly make space so the form does not jump under the user's finger.
+- Error emphasis is calm: border and icon change, message appears, focus
+  moves to the first error on submit. No aggressive shaking; at most a
+  single small nudge on expressive surfaces, none under reduced motion
+  or on task-critical forms.
+- Focus transitions are fast and visible: ring or underline slides or
+  fades in over fast duration and is never animated away.
+- Success is confirmed in place (check morph, saved state) without moving
+  the user. Multi-step forms use shared axis along the step direction,
+  with progress that only moves forward honestly.
+
+## 13. Change highlighting
+
+- When content changes because of the user's action or a live update,
+  mark what changed: a soft highlight overlay fades from about 12 percent
+  opacity to zero over about 600 ms, or the new item enters with the
+  standard fade and rise while neighbors glide via layout animation.
+- Badge count changes pop once: scale from 0.6 to 1 with the spring token
+  over fast duration. No pop when the count merely re-renders.
+- Toasts enter from their screen edge over base duration, pause their
+  auto-dismiss on hover, focus, or touch, dismiss by swipe where natural,
+  and stay at least 4 seconds when they carry an undo action.
+- Live updates never steal focus, scroll position, or reading place.
+  Announce politely to assistive technology instead.
+
+## 14. Scroll behavior
+
+- Reveal on scroll once: content fades and rises by the rise token when
+  it first enters the viewport, then is observed no more. Above-the-fold
+  content never waits for a reveal. Under reduced motion, content is
+  simply present.
+- Collapsing headers shrink with transform and opacity as the user
+  scrolls, gain elevation only after leaving the top, and return fully on
+  scroll back. The header never fights the scroll or jitters at the
+  threshold; use a small hysteresis band.
+- Pull-to-refresh resists with rubber-banding, shows progress tied to
+  pull distance, fires one haptic tick at the threshold, and keeps
+  existing content visible while refreshing.
+- Contain overscroll so nested scrollers do not chain-scroll the page
+  behind them. Scroll snapping, where used, snaps gently and never traps
+  the user between items.
+- Scroll-linked effects run on the compositor or platform equivalent, not
+  on per-scroll-event layout work. No scroll listener reads layout and
+  writes styles in the same frame.
+
+## 15. Data transitions
+
+- When a chart's data changes, morph between states: bars grow or shrink,
+  lines and areas interpolate, points travel to their new positions, over
+  slow duration with ease-out. Axes and labels fade cleanly, never slide
+  through each other.
+- Morph only when the data is the same series in a new state. Switching to
+  an unrelated dataset is fade through; pretending continuity between
+  unrelated numbers misleads.
+- Numbers tween once and land exactly on the final value, formatted
+  identically throughout. Delta indicators show direction with icon and
+  sign, not color alone.
+- Tooltips and crosshairs follow the pointer or finger directly with no
+  lag animation; the data point highlight scales with the spring token.
+- Under reduced motion, data swaps instantly with the new values labeled.
+
+## Expressive territory (gated)
+
+Parallax, scroll-driven storytelling, 3D tilt, magnetic hover, animated
+gradients, vector empty-state animation, and confetti belong only on
+expressive surfaces, never on standard or task-critical screens, never
+under reduced motion, and only when they pass the purpose test. They are
+seasoning, not structure; when in doubt, leave them out.
