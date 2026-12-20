@@ -3,7 +3,7 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, scroll behavior, view transitions, drag and reorder, carousels, hover intent, and theme transitions. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.6.0"
+  version: "3.6.1"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
@@ -229,6 +229,10 @@ durations and curves always drift apart.
   it when the entrance ends), large shadows on many moving cards, and
   images without reserved aspect ratio or async decoding competing with
   the first animation. Audit for these before calling motion smooth.
+- Layout consistency is part of perceived quality: one spacing scale
+  (section, block, gap tokens) used by every section, no one-off margins;
+  cards in a row are equal height with the price and action pinned to the
+  bottom so buttons align across the row regardless of text length.
 - Text stays legible while it moves and after: product names, prices,
   and body text keep full contrast on their surface (muted text is for
   secondary detail, never the name or price), minimum 16px body on
