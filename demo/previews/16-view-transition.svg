@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
-<rect width="360" height="200" fill="#12141c"/>
-<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">header stays, content fades</text>
-<rect x="0" y="30" width="360" height="36" fill="#262a3a"/><text x="16" y="53" font-family="system-ui" fill="#ebeff5">Site header</text><rect x="50" y="90" width="260" height="70" rx="12" fill="#262a3a"><animate attributeName="fill" values="#262a3a;#34d399;#34d399" dur="1.6s" repeatCount="indefinite"/></rect>
-</svg>
