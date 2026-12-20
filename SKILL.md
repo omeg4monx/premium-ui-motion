@@ -3,7 +3,7 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, scroll behavior, view transitions, drag and reorder, carousels, hover intent, and theme transitions. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.6.3"
+  version: "3.6.4"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
@@ -244,6 +244,11 @@ durations and curves always drift apart.
   it when the entrance ends), large shadows on many moving cards, and
   images without reserved aspect ratio or async decoding competing with
   the first animation. Audit for these before calling motion smooth.
+- Overlays dim what is behind them: drawers, menus, and sheets open
+  over a scrim so the layer order reads instantly, and tapping the
+  scrim closes them. Card imagery fills its frame edge to edge with
+  no baked-in bars or mismatched background bands; crop the asset,
+  do not letterbox it.
 - Hidden states are truly hidden: toasts, sheets, and drawers use
   opacity plus visibility (or display) when closed, never transform
   alone, or an empty pill peeks over other UI. Verify by screenshot:
