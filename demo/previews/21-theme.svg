@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
-<rect width="360" height="200" fill="#12141c"/>
-<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">theme cross-fade once</text>
-<rect width="360" height="200" fill="#f0f2f7"><animate attributeName="fill" values="#f0f2f7;#12141c;#12141c" dur="1.6s" repeatCount="indefinite"/></rect><rect x="60" y="60" width="240" height="90" rx="14" fill="#ffffff"><animate attributeName="fill" values="#ffffff;#262a3a;#262a3a" dur="1.6s" repeatCount="indefinite"/></rect><text x="80" y="110" font-family="system-ui" fill="#14161e">Dark mode<animate attributeName="fill" values="#14161e;#ebeff5;#ebeff5" dur="1.6s" repeatCount="indefinite"/></text>
-</svg>
