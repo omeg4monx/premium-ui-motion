@@ -29,6 +29,12 @@ RULES = [
      "animating a layout property forces layout every frame"),
     ("permanent-will-change", re.compile(r"will-change\s*:"),
      "will-change must be added just-in-time and removed after"),
+    ("backdrop-blur", re.compile(r"backdrop-filter\s*:\s*blur"),
+     "backdrop blur on sticky bars repaints every scroll frame; solid surface on mobile"),
+    ("width-progress", re.compile(r"style\.width\s*="),
+     "progress by width forces layout; use transform scaleX"),
+    ("scroll-handler", re.compile(r"addEventListener\(\s*['\"]scroll['\"]"),
+     "scroll handler: passive listener, batch reads/writes in one animation frame"),
 ]
 DURATION = re.compile(r"\b(\d+(?:\.\d+)?)(ms|s)\b")
 MOTION_CTX = re.compile(r"transition|animation|duration|delay|tween|spring", re.I)

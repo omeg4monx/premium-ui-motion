@@ -3,7 +3,7 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, scroll behavior, view transitions, drag and reorder, carousels, hover intent, and theme transitions. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
@@ -219,6 +219,20 @@ durations and curves always drift apart.
 - Pause or stop offscreen and background animation: hidden tabs, covered
   screens, and elements outside the viewport do not animate. No infinite
   animation runs where nobody can see it.
+- Smoothness killers the transform/opacity rule alone does not catch:
+  backdrop blur on sticky headers or bottom bars (repaints the whole
+  viewport every scroll frame; use a solid surface on mobile), progress
+  bars animated by width (use scaleX with a left origin), scroll handlers
+  that read layout and write styles unthrottled (batch through one
+  animation frame, passive listener), stagger transition-delay left on
+  elements after entrance (it delays every later hover and press; clear
+  it when the entrance ends), large shadows on many moving cards, and
+  images without reserved aspect ratio or async decoding competing with
+  the first animation. Audit for these before calling motion smooth.
+- Text stays legible while it moves and after: product names, prices,
+  and body text keep full contrast on their surface (muted text is for
+  secondary detail, never the name or price), minimum 16px body on
+  mobile, and entrance motion never leaves text at partial opacity.
 - Handle interruption as a normal case, not an error: rapid taps, reversed
   gestures, and mid-animation data changes retarget from the current
   visual state, never jump to the start or end.
