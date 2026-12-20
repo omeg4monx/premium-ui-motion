@@ -1,32 +1,81 @@
-# Premium UI Motion
+<p align="center">
+  <img src="https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/banner.svg" alt="Premium UI Motion" width="100%">
+</p>
 
-An agent skill (open Agent Skills format) that makes website and mobile
-interfaces feel premium through motion: five core rules plus a
-15-technique library.
+<p align="center">
+  <b>An open Agent Skill that makes any website or mobile app feel premium through motion alone.</b><br>
+  Model-agnostic · Agent-agnostic · Stack-agnostic · No library required
+</p>
 
-Version 3.6.4. Model-agnostic, agent-agnostic, stack-agnostic. No library
-or network access required.
+<p align="center">
+  <a href="https://omeg4monx.github.io/premium-ui-motion-demo/"><img alt="Live demo" src="https://img.shields.io/badge/%E2%96%B6_Live_demo-Senja_Seduh-e86a2c?style=for-the-badge"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-3.6.4-4a2c14?style=for-the-badge">
+  <img alt="Techniques" src="https://img.shields.io/badge/techniques-25-7a3b12?style=for-the-badge">
+  <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-zero-2e7d32?style=for-the-badge">
+</p>
 
-## Core rules
+<p align="center">
+  <a href="#-the-five-core-rules">Core rules</a> ·
+  <a href="#-whats-inside">What's inside</a> ·
+  <a href="#-demo-one-example-per-technique">Demo</a> ·
+  <a href="#-install">Install</a> ·
+  <a href="#-prerequisites">Prerequisites</a> ·
+  <a href="#-sources">Sources</a>
+</p>
 
-1. Ease out, never linear.
-2. Stagger lists by about 50 ms, capped at 10 items.
-3. Press feedback scales to 0.96 with a spring return.
-4. Durations stay between 200 and 300 ms.
-5. Menus grow from the trigger that opened them.
+---
 
-## Technique library
+Identical pixels can feel cheap or premium purely because of motion. This
+skill gives an AI agent the exact values, guardrails, and verification
+steps to get motion right on the first pass: easing, stagger, press
+feedback, duration, trigger origin, a full loading system, and 25
+industry techniques, cross-checked against Material Design 3, Apple HIG,
+IBM Carbon, Microsoft Fluent, Atlassian, Shopify Polaris, GitHub Primer,
+Nielsen Norman Group, WCAG 2.2, and web.dev.
 
-`references/techniques.md` covers shared element / container transform,
-shared axis, fade through, FLIP layout animation, optimistic UI, icon
-state morphs, sliding indicators, choreography hierarchy, haptics,
-gesture physics, perceived performance and the full loading system
-(escalation by elapsed time, button states, timeout, retry, offline),
-form microinteractions, change
-highlighting, scroll behavior, and data transitions. Agents load it only
-when a task touches one of those techniques.
+> **See it live:** the [Senja Seduh coffee shop demo](https://omeg4monx.github.io/premium-ui-motion-demo/)
+> is a real mobile-first page built with this skill: stagger, press
+> spring, trigger-origin drawer, draggable bottom sheet, skeleton
+> pickup flow, and honest loading states.
 
-## Demo: one example per technique
+## ✨ The five core rules
+
+| # | Rule | The premium value |
+|---|------|-------------------|
+| 1 | **Ease out, never linear** | Entering decelerates, exiting accelerates, on-screen movement eases both ways |
+| 2 | **Stagger, don't slam** | Lists cascade at **50 ms** per item, once, then rest |
+| 3 | **Press feedback** | Scale to **0.96**, spring back in 150 ms |
+| 4 | **Short durations** | **200–300 ms** standard, 100 ms micro, 400 ms ceiling |
+| 5 | **Grow from the trigger** | Menus and sheets emerge from the element that was tapped |
+
+Plus the purpose test before any animation ships: *does it help the user
+understand, or is it only showing off?*
+
+## 📦 What's inside
+
+| File | What it gives the agent |
+|------|-------------------------|
+| [`SKILL.md`](SKILL.md) | The operating contract, tokens, screen classes, performance and accessibility rules, validation checklist |
+| [`references/techniques.md`](references/techniques.md) | 25 techniques with guardrails: shared element, FLIP, optimistic UI, gesture physics, loading system, view transitions, drag and reorder, and more |
+| [`references/examples.md`](references/examples.md) | One concrete, copy-ready example per technique |
+| [`references/evidence.md`](references/evidence.md) | Which industry source supports which rule, and which values are synthesized defaults |
+| [`references/tooling.md`](references/tooling.md) | What is required (nothing) and what is recommended for maximum effect |
+| [`scripts/check-motion.py`](scripts/check-motion.py) | Dependency-free static checker: linear easing, `transition: all`, layout animation, backdrop blur, permanent `will-change`, overlong durations |
+
+**Scope, honestly:** this skill owns motion and the layout stability
+motion depends on. Brand color, typography, and taste belong to your
+design system. It requires that a spacing scale exists and is followed;
+it does not invent your look.
+
+**Verified, not vibes:** the rules were checked against 12 industry
+sources, the demo was screenshot-audited at phone, tablet, desktop, and
+wide sizes, and hidden overlays, cramped gaps, and smoothness killers
+(backdrop blur, width-animated progress, unthrottled scroll handlers)
+are explicit rules with checker coverage.
+
+---
+
+## 🎬 Demo: one example per technique
 
 [![TokoKita real-case demo preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/00-tokokita-hero.svg)](https://omeg4monx.github.io/premium-ui-motion-demo/)
 
@@ -458,7 +507,7 @@ First-run tour dims the screen, rings the search button, card anchored to it; sk
 
 </details>
 
-## Install
+## 🚀 Install
 
 This repository is private, so authenticate with GitHub first
 (`gh auth login`, or use an SSH key with access). Then clone it straight
@@ -576,7 +625,7 @@ automatically when a request matches the description. The bundled
 `README.md` inside the installed folder is harmless; agents read
 `SKILL.md`.
 
-## Prerequisites
+## 🧰 Prerequisites
 
 None. No library, network access, or vendor tool is required; the
 skill works with platform animation primitives in any stack.
@@ -588,7 +637,7 @@ library only) for the bundled static checker,
 [references/tooling.md](references/tooling.md) for the full list and
 the narrow conditions that justify adding an animation library.
 
-## Sources
+## 📚 Sources
 
 The five core rules start from the @whys.ux reel "Cheap vs premium"
 (https://www.instagram.com/reel/DhBDu25Cs8j/), then every rule was
