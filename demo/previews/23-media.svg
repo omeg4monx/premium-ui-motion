@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
-<rect width="360" height="200" fill="#12141c"/>
-<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">scrub preview, commit on release</text>
-<rect x="40" y="55" width="280" height="75" rx="12" fill="#262a3a"/><polygon points="165,75 165,112 198,93" fill="#34d399"/><rect x="40" y="150" width="280" height="6" rx="3" fill="#969eb0"/><rect x="40" y="150" width="0" height="6" rx="3" fill="#34d399"><animate attributeName="width" values="0;280;280" dur="1.6s" repeatCount="indefinite"/></rect>
-</svg>
