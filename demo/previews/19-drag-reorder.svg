@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
-<rect width="360" height="200" fill="#12141c"/>
-<text x="14" y="22" font-family="system-ui" font-size="13" fill="#969eb0">lift, gap shows landing</text>
-<rect x="60" y="92" width="240" height="32" rx="8" fill="#262a3a"><animateTransform attributeName="transform" type="translate" values="0 0;0 -42;0 -42" dur="1.6s" repeatCount="indefinite"/></rect><rect x="60" y="134" width="240" height="32" rx="8" fill="#262a3a"/><rect x="60" y="50" width="240" height="32" rx="8" fill="#34d399"><animateTransform attributeName="transform" type="translate" values="0 0;0 84;0 84" dur="1.6s" repeatCount="indefinite"/></rect>
-</svg>
