@@ -3,7 +3,7 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, scroll behavior, view transitions, drag and reorder, carousels, hover intent, and theme transitions. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
 compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
 metadata:
-  version: "3.6.1"
+  version: "3.6.2"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
@@ -39,6 +39,21 @@ connects results to their cause, and guides the eye. Nothing else.
 - If the stack, device, or capability is unknown, default to the most
   conservative option that still gives feedback: short fade plus press
   feedback, no stagger, no overshoot.
+
+## Scope boundary
+
+This skill owns motion and the layout stability motion depends on:
+timing and easing tokens, transitions, gestures, loading states, frame
+performance, reserved space so nothing jumps, equal-height cards with
+actions pinned so rows align while content animates, and one spacing
+scale existing and being used consistently. It does not own the visual
+design system: brand color, typography choices, iconography, imagery,
+or the exact spacing values. Those belong to the project's design
+system or a design skill. When no design system exists, this skill may
+require that a spacing scale exists and is followed, and flag one-off
+values, but it does not invent a brand look. Inconsistency in spacing
+or alignment is in scope to flag and fix structurally; inconsistency
+in taste is not this skill's call.
 
 ## The purpose test
 

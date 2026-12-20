@@ -4,7 +4,7 @@ An agent skill (open Agent Skills format) that makes website and mobile
 interfaces feel premium through motion: five core rules plus a
 15-technique library.
 
-Version 3.6.1. Model-agnostic, agent-agnostic, stack-agnostic. No library
+Version 3.6.2. Model-agnostic, agent-agnostic, stack-agnostic. No library
 or network access required.
 
 ## Core rules
