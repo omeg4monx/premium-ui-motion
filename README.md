@@ -77,7 +77,7 @@ are explicit rules with checker coverage.
 
 ## 🎬 Demo: one example per technique
 
-[![Senja Seduh real-case demo preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/00-senja-hero.svg)](https://omeg4monx.github.io/premium-ui-motion-demo/)
+[![Senja Seduh real-case demo preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/00-senja-hero-v2.svg)](https://omeg4monx.github.io/premium-ui-motion-demo/)
 
 > **Live demo (click the preview above):**
 > https://omeg4monx.github.io/premium-ui-motion-demo/ — a working
