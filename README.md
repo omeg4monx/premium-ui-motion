@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/banner.svg" alt="Premium UI Motion" width="100%">
+  <img src="https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/banner-v2.svg" alt="Premium UI Motion" width="100%">
 </p>
 
 <p align="center">
