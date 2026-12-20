@@ -28,7 +28,7 @@ when a task touches one of those techniques.
 
 ## Demo: one example per technique
 
-[![TokoKita real-case demo preview](demo/previews/00-tokokita-hero.svg)](https://omeg4monx.github.io/premium-ui-motion-demo/)
+[![TokoKita real-case demo preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/00-tokokita-hero.svg)](https://omeg4monx.github.io/premium-ui-motion-demo/)
 
 > **Live demo (click the preview above):**
 > https://omeg4monx.github.io/premium-ui-motion-demo/ — a working
@@ -38,14 +38,14 @@ when a task touches one of those techniques.
 > repository via GitHub Pages; the animated previews here are the
 > in-README display.
 
-Each technique with an animated result preview, a concrete scenario, and snippet. For the real thing, open [demo/index.html](demo/index.html) in a browser: Senja Seduh, a coffee-shop design built mobile-first and responsive (bottom bar on phones, desktop nav from 900px) with signature menu order sheet, category menu, Seduh Club stamps, reservation validation and loading, pickup ordering, FAQ accordion, and scroll reveal. The previews below are simplified illustrations; the demo page is the real-case behavior. Full rules in
+Each technique with an animated result preview, a concrete scenario, and snippet. For the real thing, open the live demo above: Senja Seduh, a coffee-shop design built mobile-first and responsive (bottom bar on phones, desktop nav from 900px) with signature menu order sheet, category menu, Seduh Club stamps, reservation validation and loading, pickup ordering, FAQ accordion, and scroll reveal. The previews below are simplified illustrations; the demo page is the real-case behavior. Full rules in
 [references/techniques.md](references/techniques.md), same examples in
 [references/examples.md](references/examples.md).
 
 <details>
 <summary><strong>1. Shared element / container transform</strong></summary>
 
-![Result preview](demo/previews/01-shared-element.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/01-shared-element.svg)
 
 
 Product card tap opens detail; the card image morphs into the hero, title travels with it, everything else fades. 300 ms ease-out. Back reverses the same path.
@@ -63,7 +63,7 @@ Product card tap opens detail; the card image morphs into the hero, title travel
 <details>
 <summary><strong>2. Shared axis transition</strong></summary>
 
-![Result preview](demo/previews/02-shared-axis.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/02-shared-axis.svg)
 
 
 Settings tabs (peers) slide on X; checkout steps slide on Y; opening a folder scales on Z. Direction mirrors in RTL and on back.
@@ -81,7 +81,7 @@ Settings tabs (peers) slide on X; checkout steps slide on Y; opening a folder sc
 <details>
 <summary><strong>3. Fade through</strong></summary>
 
-![Result preview](demo/previews/03-fade-through.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/03-fade-through.svg)
 
 
 Bottom-nav switch between unrelated sections: old content fades/scales out 150 ms, then new fades in 250 ms. Never both muddy at once.
@@ -97,7 +97,7 @@ Bottom-nav switch between unrelated sections: old content fades/scales out 150 m
 <details>
 <summary><strong>4. Layout animation (FLIP)</strong></summary>
 
-![Result preview](demo/previews/04-flip.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/04-flip.svg)
 
 
 Deleting a row: measure positions, remove, invert with transform, play to zero. Neighbors glide instead of teleporting.
@@ -117,7 +117,7 @@ rows.forEach((r, i) => {
 <details>
 <summary><strong>5. Optimistic UI</strong></summary>
 
-![Result preview](demo/previews/05-optimistic.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/05-optimistic.svg)
 
 
 Like button fills instantly and count increments; if the request fails, both revert calmly with a retry toast. Payment is never faked this way.
@@ -133,7 +133,7 @@ catch { setLiked(false); setCount(c => c - 1); toast('Failed. Retry?'); }
 <details>
 <summary><strong>6. Icon state morph</strong></summary>
 
-![Result preview](demo/previews/06-icon-morph.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/06-icon-morph.svg)
 
 
 Play becomes pause by morphing bars; hamburger becomes X; checkmark draws on save. Touch target and accessible label change in sync.
@@ -149,7 +149,7 @@ Play becomes pause by morphing bars; hamburger becomes X; checkmark draws on sav
 <details>
 <summary><strong>7. Sliding indicator</strong></summary>
 
-![Result preview](demo/previews/07-indicator.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/07-indicator.svg)
 
 
 Tab underline slides to the active tab instead of jumping; segmented control pill glides. Transform only, re-measured on resize.
@@ -165,7 +165,7 @@ indicator.style.transform =
 <details>
 <summary><strong>8. Choreography hierarchy</strong></summary>
 
-![Result preview](demo/previews/08-choreography.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/08-choreography.svg)
 
 
 Sheet opens: sheet is the one primary mover, its title and actions follow one 50 ms step behind, backdrop fades in sync, chrome stays still.
@@ -181,7 +181,7 @@ Sheet opens: sheet is the one primary mover, its title and actions follow one 50
 <details>
 <summary><strong>9. Haptic feedback</strong></summary>
 
-![Result preview](demo/previews/09-haptic.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/09-haptic.svg)
 
 
 Toggle snap, drag item pickup, and payment success each get one short tick, always paired with the visual change. Scrolling never buzzes.
@@ -196,7 +196,7 @@ onToggle() { setOn(v => !v); navigator.vibrate?.(10); }
 <details>
 <summary><strong>10. Gesture physics</strong></summary>
 
-![Result preview](demo/previews/10-gesture.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/10-gesture.svg)
 
 
 Bottom sheet tracks the finger 1:1, inherits release velocity, snaps to nearest detent; past the top detent it rubber-bands. Back-swipe previews destination, release early cancels.
@@ -213,7 +213,7 @@ onRelease(velocity) {
 <details>
 <summary><strong>11. Perceived performance and the loading system</strong></summary>
 
-![Result preview](demo/previews/11-loading.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/11-loading.svg)
 
 
 Feed load: nothing for 300 ms, then skeleton matching real cards; at 5 s words appear ('Loading your feed'); at 10 s progress plus cancel. Button keeps its size, label morphs to 'Saving…', double submit impossible.
@@ -230,7 +230,7 @@ const t3 = setTimeout(showProgressWithCancel, 10000);
 <details>
 <summary><strong>12. Form microinteractions</strong></summary>
 
-![Result preview](demo/previews/12-form.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/12-form.svg)
 
 
 Invalid email: field border and message fade in, one gentle 4 px shake maximum, focus stays put, typed input preserved. Success check draws once.
@@ -246,7 +246,7 @@ Invalid email: field border and message fade in, one gentle 4 px shake maximum, 
 <details>
 <summary><strong>13. Change highlighting</strong></summary>
 
-![Result preview](demo/previews/13-highlight.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/13-highlight.svg)
 
 
 Price updates in a table: cell background pulses once for 600 ms and a badge pops; meaning also in text, never color alone.
@@ -262,7 +262,7 @@ Price updates in a table: cell background pulses once for 600 ms and a badge pop
 <details>
 <summary><strong>14. Scroll behavior</strong></summary>
 
-![Result preview](demo/previews/14-scroll.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/14-scroll.svg)
 
 
 Header shrinks after scroll, back-to-top fades in, list keeps scroll position on refresh, new items badge instead of shifting reading position.
@@ -278,7 +278,7 @@ Header shrinks after scroll, back-to-top fades in, list keeps scroll position on
 <details>
 <summary><strong>15. Data transitions</strong></summary>
 
-![Result preview](demo/previews/15-data.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/15-data.svg)
 
 
 Chart range switch: bars morph to new values over 300 ms ease-out, axis labels cross-fade, no bar passes through a misleading value.
@@ -295,7 +295,7 @@ bars.forEach((bar, i) => bar.animate(
 <details>
 <summary><strong>16. Platform view and page transitions</strong></summary>
 
-![Result preview](demo/previews/16-view-transition.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/16-view-transition.svg)
 
 
 Multi-page site: header and hero stay continuous between pages, article text fades. Unsupported browsers just navigate.
@@ -314,7 +314,7 @@ header { view-transition-name: site-header; }
 <details>
 <summary><strong>17. Scroll-driven functional motion</strong></summary>
 
-![Result preview](demo/previews/17-scroll-driven.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/17-scroll-driven.svg)
 
 
 Reading progress bar grows with scroll position, no scroll listener; reveal-on-enter runs once and never hides readable content.
@@ -330,7 +330,7 @@ Reading progress bar grows with scroll position, no scroll listener; reveal-on-e
 <details>
 <summary><strong>18. Hover intent and tooltip timing</strong></summary>
 
-![Result preview](demo/previews/18-hover-intent.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/18-hover-intent.svg)
 
 
 Toolbar: first tooltip after 450 ms rest, neighbors instant while browsing, Escape dismisses, keyboard focus shows immediately.
@@ -348,7 +348,7 @@ trigger.onmouseleave = () => { clearTimeout(timer); hideTooltip();
 <details>
 <summary><strong>19. Drag, reorder, and drop</strong></summary>
 
-![Result preview](demo/previews/19-drag-reorder.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/19-drag-reorder.svg)
 
 
 Task list reorder: row lifts with shadow keeping grab offset, gap opens where it will land, edge autoscroll, cancel restores order, move buttons exist too.
@@ -364,7 +364,7 @@ onPointerMove(e) { lifted.style.transform =
 <details>
 <summary><strong>20. Carousels and pagers</strong></summary>
 
-![Result preview](demo/previews/20-carousel.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/20-carousel.svg)
 
 
 Product gallery: manual swipe with snap and peek of next image, arrows and dots, no autoplay. Hero carousel auto-advances only with stop button and reading time.
@@ -380,7 +380,7 @@ Product gallery: manual swipe with snap and peek of next image, arrows and dots,
 <details>
 <summary><strong>21. Theme and appearance transitions</strong></summary>
 
-![Result preview](demo/previews/21-theme.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/21-theme.svg)
 
 
 Dark toggle: correct theme before first paint, one 200 ms cross-fade on deliberate toggle, instant under reduced motion, no per-element color storm.
@@ -396,7 +396,7 @@ Dark toggle: correct theme before first paint, one 200 ms cross-fade on delibera
 <details>
 <summary><strong>22. Presence and realtime motion</strong></summary>
 
-![Result preview](demo/previews/22-presence.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/22-presence.svg)
 
 
 Collaborative doc: remote cursor glides between updates, typing dots pulse gently, new comment badges without shifting your reading position.
@@ -413,7 +413,7 @@ cursor.animate(
 <details>
 <summary><strong>23. Media motion</strong></summary>
 
-![Result preview](demo/previews/23-media.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/23-media.svg)
 
 
 Video scrub follows finger with live preview, release commits once; PiP morphs from inline player keeping playback; story segments pause on hold.
@@ -428,7 +428,7 @@ scrubber.onchange = e => seek(e.target.value);          // commit once
 <details>
 <summary><strong>24. Shape and component morphs</strong></summary>
 
-![Result preview](demo/previews/24-shape-morph.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/24-shape-morph.svg)
 
 
 FAB opens into its action menu, split-button chevron rotates, pressed button corner radius tightens. Shape says state; color never bounces.
@@ -444,7 +444,7 @@ FAB opens into its action menu, split-button chevron rotates, pressed button cor
 <details>
 <summary><strong>25. Guided spotlight and coach marks</strong></summary>
 
-![Result preview](demo/previews/25-spotlight.svg)
+![Result preview](https://raw.githubusercontent.com/omeg4monx/premium-ui-motion-demo/main/previews/25-spotlight.svg)
 
 
 First-run tour dims the screen, rings the search button, card anchored to it; skip always visible, one tap dismisses, never replays uninvited.
