@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://omeg4monx.github.io/premium-ui-motion-demo/"><img alt="Live demo" src="https://img.shields.io/badge/%E2%96%B6_Live_demo-Senja_Seduh-e86a2c?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-3.7.3-4a2c14?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-3.7.4-4a2c14?style=for-the-badge">
   <img alt="Techniques" src="https://img.shields.io/badge/techniques-25-7a3b12?style=for-the-badge">
   <img alt="Dependencies" src="https://img.shields.io/badge/skill_dependencies-zero-2e7d32?style=for-the-badge">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"></a>

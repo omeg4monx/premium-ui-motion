@@ -134,18 +134,14 @@ const reducedMotion = () =>
 
 ## 1. Shared element / container transform
 
-Product card tap opens detail; the tapped card's image morphs into
-the hero, everything else fades. 300 ms ease-out (shared-element
-ceiling is 400). Only the tapped card gets a `view-transition-name`,
-assigned in JS at tap time — naming every card in CSS would duplicate
-the name and break the transition. Browsers without
-`document.startViewTransition`, and reduced-motion users, get the
-detail instantly.
+Card tap opens detail; the tapped image morphs into the hero, the rest
+fades. 300 ms ease-out (ceiling 400). Only the tapped card is named, in
+JS at tap time — naming every card duplicates the name and breaks it.
+No `startViewTransition` or reduced motion: detail shows instantly.
 
 ```css
 ::view-transition-group(product-hero) {
-  animation-duration: var(--dur-slow);
-  animation-timing-function: var(--ease-out);
+  animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(product-hero) { animation: none; }
@@ -154,26 +150,18 @@ detail instantly.
 
 ```js
 const detail = document.querySelector('#detail');
-const detailHero = document.querySelector('#detail-hero');
-document.querySelectorAll('.card').forEach((card) => {
-  card.addEventListener('click', () => {
-    const img = card.querySelector('img');
-    const showDetail = () => {
-      img.style.viewTransitionName = '';
-      detail.hidden = false;
-      detailHero.style.viewTransitionName = 'product-hero';
-    };
-    if (reducedMotion() || !document.startViewTransition) {
-      showDetail();
-      detailHero.style.viewTransitionName = '';
-      return;
-    }
-    img.style.viewTransitionName = 'product-hero';
-    const transition = document.startViewTransition(showDetail);
-    transition.finished.finally(() => {
-      detailHero.style.viewTransitionName = '';
-    });
-  });
+const hero = document.querySelector('#detail-hero');
+document.querySelector('.cards').addEventListener('click', (e) => {
+  const img = e.target.closest('.card img');
+  if (!img) return;
+  const show = () => { img.style.viewTransitionName = ''; detail.hidden = false;
+    hero.style.viewTransitionName = 'product-hero'; };
+  if (reducedMotion() || !document.startViewTransition) {
+    show(); hero.style.viewTransitionName = ''; return;
+  }
+  img.style.viewTransitionName = 'product-hero';
+  document.startViewTransition(show).finished
+    .finally(() => { hero.style.viewTransitionName = ''; });
 });
 ```
 

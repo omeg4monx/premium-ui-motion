@@ -24,28 +24,19 @@ API from memory; verify it in the target stack's docs and map values on.
 
 ## 1. Shared element / container transform
 
-- Use when the same object continues across screens: a card becomes its
-  detail page, a thumbnail becomes the full image, a button becomes the
-  sheet it opens. The shared element is the hero; everything else is
-  supporting cast.
-- Animate the shared element's position and size with transform, morph its
-  corner radius, and crossfade its inner content cleanly: outgoing content
-  fades out before incoming content fades in, never a long muddy overlap.
-  The corner-radius morph is an explicit narrow paint exception (with the
-  theme cross-fade, technique 21): it rides the shared element's transform
-  for the transition's duration only, never a standalone large-surface
-  border-radius animation.
-- Duration: slow token (300 ms) standard, 400 ms hard maximum even for
-  a hero moment on an expressive surface. The 500 ms expressive token is
-  only for full-screen page transitions, never shared-element moves.
-  Ease-out in, exit-slow (210 ms) in reverse.
-- Back navigation reverses the same path. Interruption retargets from the
-  current visual state.
-- Fallback when the platform cannot do it, the source element is gone, or
-  reduced motion is on: fade through (technique 3). Never fake it with a
-  long slide.
-- Reserve it for shallow hierarchies and hero moments. In deep navigation
-  stacks it becomes excessive; use shared axis instead.
+- Use when the same object continues across screens: card to detail,
+  thumbnail to full image, button to its sheet. It is the hero;
+  everything else is supporting cast.
+- Move and resize with transform, morph corner radius (a narrow paint
+  exception with the theme cross-fade, technique 21, for the transition
+  only), and crossfade inner content out-then-in, never a muddy overlap.
+- Slow token (300 ms) standard, 400 ms hard maximum; the 500 ms
+  expressive token is for full-screen page transitions only. Ease-out
+  in, exit-slow (210 ms) in reverse; back retraces the same path and
+  interruption retargets from the current visual state.
+- Fallback (no platform support, source gone, reduced motion): fade
+  through (technique 3), never a fake long slide. Reserve for shallow
+  hierarchies and hero moments; deep stacks use shared axis.
 
 ## 2. Shared axis transition
 

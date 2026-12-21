@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.7.4 — 2026-12-21
+
+Shared element (technique 1) compressed in examples and techniques:
+same rules and copy-ready behavior, roughly a third less space.
+
 ## 3.7.3 — 2026-12-21
 
 README slimmed from 1,573 to about 330 lines: the 25 worked examples now
