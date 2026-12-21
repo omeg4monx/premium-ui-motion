@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7.6 — 2026-12-22
+
+Removed the stale install blockquote at the top of the README (it
+pointed at per-agent commands that no longer exist and duplicated the
+nav and install badge). No rule changes.
+
 ## 3.7.5 — 2026-12-21
 
 README install section compressed: one recommended one-copy layout, an

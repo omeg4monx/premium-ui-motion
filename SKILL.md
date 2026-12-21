@@ -3,7 +3,7 @@ name: premium-ui-motion
 description: Apply five premium UI motion rules (ease-out, 50 ms stagger, press scale, 200-300 ms, trigger-origin) to design, build, audit, or fix UI animation, micro-interactions, transitions, and gestures in web/mobile apps. Use for optimistic UI, shared element and FLIP/layout animation, hover/tooltip, drag/reorder, carousel, theme transition, haptics, scroll behavior, view transitions, skeleton loading, drawer/dropdown, menus, sheets, modals, toasts, navigation, janky or stiff motion, polish/smooth requests, and Indonesian animasi UI, transisi halaman, biar smooth. Desktop-native, TV, and kiosk UI are in scope via platform primitives. Do not use for video editing, games, 3D scenes, static design, or backend/data performance; chart/data motion is in scope, canvas only as the chart/UI surface, not a game/3D scene.
 license: MIT
 metadata:
-  version: "3.7.5"
+  version: "3.7.6"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
