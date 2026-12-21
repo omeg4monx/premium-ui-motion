@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7.3 — 2026-12-21
+
+README slimmed from 1,573 to about 330 lines: the 25 worked examples now
+live only in references/examples.md, and the README carries a compact
+technique index linking to each one. No rule changes.
+
 ## 3.7.2 — 2026-12-21
 
 Publish preparation: MIT License added (owner's decision), `license: MIT`
