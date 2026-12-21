@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://omeg4monx.github.io/premium-ui-motion-demo/"><img alt="Live demo" src="https://img.shields.io/badge/%E2%96%B6_Live_demo-Senja_Seduh-e86a2c?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-3.7.4-4a2c14?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-3.7.5-4a2c14?style=for-the-badge">
   <img alt="Techniques" src="https://img.shields.io/badge/techniques-25-7a3b12?style=for-the-badge">
   <img alt="Dependencies" src="https://img.shields.io/badge/skill_dependencies-zero-2e7d32?style=for-the-badge">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"></a>
@@ -141,85 +141,10 @@ the full guardrails in [references/techniques.md](references/techniques.md):
 
 ## 🚀 Install
 
-Clone it straight into your agent's skills directory. The folder name must stay
-`premium-ui-motion` to match the skill name. Commands below assume a
-Unix shell (macOS/Linux/WSL); on native Windows use the equivalent
-paths. Cloning into a folder that already exists fails — update with
-`git pull` instead (see Update). Explicit invocation is the reliable
-route in every agent; automatic activation varies (see Compatibility).
-
-### Claude Code
-
-```bash
-# Personal (all projects)
-mkdir -p ~/.claude/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.claude/skills/premium-ui-motion
-
-# Project scope (run from the project root)
-mkdir -p .claude/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git .claude/skills/premium-ui-motion
-```
-
-Invoke with `/premium-ui-motion`. Verify: run `/skills` and confirm
-`premium-ui-motion` is listed. Personal-scope skills apply to local
-Claude Code sessions on this machine, not Cowork/cloud sessions.
-
-### Codex
-
-```bash
-# Personal (all projects)
-mkdir -p ~/.agents/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.agents/skills/premium-ui-motion
-
-# Project scope (run from the project root)
-mkdir -p .agents/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git .agents/skills/premium-ui-motion
-```
-
-Invoke with `$premium-ui-motion`. Verify: run `/skills` and confirm
-`premium-ui-motion` is listed. Since Codex CLI 0.176.0, implicit
-invocation is name-based and skill descriptions are not loaded by
-default, so invoke explicitly rather than relying on auto-activation.
-
-### Antigravity
-
-```bash
-# Personal (all projects)
-mkdir -p ~/.gemini/config/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.gemini/config/skills/premium-ui-motion
-
-# Project scope (run from the project root)
-mkdir -p .agents/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git .agents/skills/premium-ui-motion
-```
-
-Invoke with `/premium-ui-motion`. Verify: the skill appears in
-Antigravity's skills list / slash commands. Antigravity also reads
-`~/.agents/skills/` globally — install in one global location only,
-not both, or the same skill is discovered twice.
-
-### OMP (oh-my-pi)
-
-```bash
-# Personal (all projects)
-mkdir -p ~/.omp/agent/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.omp/agent/skills/premium-ui-motion
-
-# Project scope (run from the project root)
-mkdir -p .omp/skills
-git clone https://github.com/omeg4monx/premium-ui-motion.git .omp/skills/premium-ui-motion
-```
-
-Invoke with `/skill:premium-ui-motion`. Verify: type `/skill:` and
-confirm `premium-ui-motion` is offered. OMP also reads
-`~/.agents/skills/` at user level — install in one global location
-only, or the same skill is discovered twice (with a namespace warning).
-
-### One copy for every agent
-
-One copy in `~/.agents/skills/` already serves Codex, Antigravity, and
-OMP, because all three read that directory. Only Claude Code needs its
-own location, so symlink just that one:
+One copy serves every agent: Codex, Antigravity, and OMP all read
+`~/.agents/skills/`; only Claude Code needs a symlink. Folder name must
+stay `premium-ui-motion`. Unix shell assumed (macOS/Linux/WSL); native
+Windows uses the equivalent paths.
 
 ```bash
 mkdir -p ~/.agents/skills ~/.claude/skills
@@ -227,80 +152,42 @@ git clone https://github.com/omeg4monx/premium-ui-motion.git ~/.agents/skills/pr
 ln -s ~/.agents/skills/premium-ui-motion ~/.claude/skills/premium-ui-motion
 ```
 
-Do **not** also symlink the folder into `~/.gemini/config/skills/` or
-`~/.omp/agent/skills/`: Antigravity and OMP would then discover the same
-skill twice. A single `git pull` in `~/.agents/skills/premium-ui-motion`
-updates every agent.
+Do not also copy it into `~/.gemini/config/skills/` or
+`~/.omp/agent/skills/` — Antigravity and OMP would discover it twice.
+Project scope instead: clone into `.agents/skills/` (Codex, Antigravity)
+or `.claude/skills/` / `.omp/skills/` in the project root. Update with
+`git -C ~/.agents/skills/premium-ui-motion pull`.
 
-### Without git clone
+| Agent | Invoke | Verify |
+|-------|--------|--------|
+| Claude Code | `/premium-ui-motion` | `/skills` lists it; local sessions only, not Cowork/cloud |
+| Codex | `$premium-ui-motion` | `/skills` lists it; since CLI 0.176.0 implicit matching is name-based, so invoke explicitly |
+| Antigravity | `/premium-ui-motion` | appears in the skills list / slash commands |
+| OMP (oh-my-pi) | `/skill:premium-ui-motion` | typing `/skill:` offers it |
 
-With the skills CLI (Node.js 22.20 or later), one command installs into
-Claude Code, Codex, and Antigravity at personal scope:
+No clone? `npx skills add omeg4monx/premium-ui-motion -a claude-code -a codex -a antigravity -g`
+(Node.js 22.20+; drop `-g` for project scope; OMP is not a target of
+that CLI), or **Code → Download ZIP** on GitHub, rename the folder to
+`premium-ui-motion`, and move it into a skills directory above.
+Snapshot installs have no `git pull` update path.
 
-```bash
-npx skills add omeg4monx/premium-ui-motion -a claude-code -a codex -a antigravity -g
-```
-
-Drop `-g` to install into the current project instead. Caution with
-multi-agent global installs: Codex global is `~/.agents/skills/` and
-Antigravity reads that directory too, so installing for both globally
-can duplicate discovery in Antigravity; prefer the one-copy layout
-above. OMP is not a target of that CLI yet, so use the clone or ZIP
-route for OMP.
-
-Or download a snapshot tarball through the GitHub CLI and unpack it
-straight into place, no clone and no `.git` folder:
-
-```bash
-# Example: Claude Code, personal scope. Swap the target path per agent.
-mkdir -p ~/.claude/skills/premium-ui-motion
-gh api repos/omeg4monx/premium-ui-motion/tarball \
-  | tar -xz --strip-components=1 -C ~/.claude/skills/premium-ui-motion
-```
-
-Or use the browser: open the repository, **Code → Download ZIP**,
-extract it, rename the extracted folder to `premium-ui-motion`, and move
-it into your agent's skills directory from the paths above.
-
-### Update
-
-Pull inside the skill folder itself — the path below is the folder
-containing `SKILL.md`, adjust it to wherever you installed:
-
-```bash
-git -C ~/.agents/skills/premium-ui-motion pull
-```
-
-### Compatibility, honestly
-
-The skill uses only standard Agent Skills frontmatter fields, and its
-paths and invocation commands match each agent's current official
-documentation. That is format- and documentation-verified
-compatibility, **not** a live run test: it has not yet been executed
-end-to-end inside Claude Code, Codex, Antigravity, and OMP. Automatic
-activation also varies by agent — notably Codex >= 0.176.0 matches
-implicit invocation by name rather than description — so explicit
-invocation (`/premium-ui-motion`, `$premium-ui-motion`,
-`/skill:premium-ui-motion`) is the reliable route. The bundled
-`README.md` inside the installed folder is harmless; agents read
-`SKILL.md`.
+**Compatibility, honestly:** standard Agent Skills frontmatter only;
+paths and invocation match each agent's current official documentation.
+That is format- and documentation-verified, **not** yet a live
+end-to-end run inside the four agents, and automatic activation varies
+— explicit invocation is the reliable route. The bundled `README.md`
+in the installed folder is harmless; agents read `SKILL.md`.
 
 ## 🧰 Prerequisites
 
-The skill itself has zero dependencies: no library, network access, or
-vendor tool is required to apply it, and it works with platform
-animation primitives in any stack. Installing it does need one of:
-`git` (clone), GitHub CLI `gh` (tarball), or Node.js 22.20+ (`npx
-skills`). The optional bundled checker needs Python 3 (standard
-library only) and is run from the skill root:
-`python3 scripts/check-motion.py <path>` — exit 0 clean, 1 findings,
-2 usage/IO error; suppress a reviewed finding with a
-`check-motion-ignore` comment on the same or preceding line.
-Recommended for maximum effect: a way to run the real product at
-phone and desktop sizes, the OS/browser reduced-motion toggle, and CPU
-throttling or a mid-range device profile. See
-[references/tooling.md](references/tooling.md) for the full list and
-the narrow conditions that justify adding an animation library.
+Zero dependencies to apply the skill. Installing needs `git`, or
+Node.js 22.20+ for `npx skills`. The optional checker needs Python 3
+(standard library only): `python3 scripts/check-motion.py <path>` from
+the skill root — exit 0 clean, 1 findings, 2 usage/IO error; suppress a
+reviewed finding with a `check-motion-ignore` comment. Recommended: a
+way to run the real product at phone and desktop sizes, the
+reduced-motion toggle, and CPU throttling or a mid-range device
+profile. Full list in [references/tooling.md](references/tooling.md).
 
 ## 📚 Sources
 

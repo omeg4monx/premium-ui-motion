@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7.5 — 2026-12-21
+
+README install section compressed: one recommended one-copy layout, an
+invoke/verify table, and short alternatives replace eight repeated
+per-agent command blocks. No rule changes.
+
 ## 3.7.4 — 2026-12-21
 
 Shared element (technique 1) compressed in examples and techniques:
