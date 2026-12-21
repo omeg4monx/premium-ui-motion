@@ -1,162 +1,147 @@
 ---
 name: premium-ui-motion
-description: Apply five premium UI motion rules (ease-out, 50 ms stagger, 0.96 press with spring return, 200-300 ms durations, trigger-origin menus) to design, build, audit, or fix animation and micro-interactions on websites and mobile apps in any stack. Use when an interface feels cheap, sluggish, or jumpy, or when adding transitions, press feedback, list reveals, menus, sheets, modals, toasts, or navigation motion, including shared-element transitions, layout animation, optimistic UI, loading states and systems, gesture physics, haptics, scroll behavior, view transitions, drag and reorder, carousels, hover intent, and theme transitions. Also use for Indonesian requests about animasi premium, gerakan UI, micro-interaction, or an interface that feels murahan, lemot, or kaku.
-compatibility: Any model, agent, website, or mobile stack. No library, network access, or vendor tool required.
+description: Apply five premium UI motion rules (ease-out, 50 ms stagger, press scale, 200-300 ms, trigger-origin) to design, build, audit, or fix UI animation, micro-interactions, transitions, and gestures in web/mobile apps. Use for optimistic UI, shared element and FLIP/layout animation, hover/tooltip, drag/reorder, carousel, theme transition, haptics, scroll behavior, view transitions, skeleton loading, drawer/dropdown, menus, sheets, modals, toasts, navigation, janky or stiff motion, polish/smooth requests, and Indonesian animasi UI, transisi halaman, biar smooth. Desktop-native, TV, and kiosk UI are in scope via platform primitives. Do not use for video editing, games, 3D scenes, static design, or backend/data performance; chart/data motion is in scope, canvas only as the chart/UI surface, not a game/3D scene.
 metadata:
-  version: "3.6.4"
+  version: "3.7.1"
   source: "whys.ux reel DhBDu25Cs8j plus industry design systems; see references/evidence.md"
 ---
 
 # Premium UI Motion
 
-Identical pixels can feel cheap or premium purely because of motion. Apply
-the five rules below so motion confirms actions, shows state changes,
-connects results to their cause, and guides the eye. Nothing else.
+Identical pixels can feel cheap or premium purely because of motion.
+Motion confirms actions, shows state changes, connects results to their
+cause, and guides the eye. Nothing else.
+
+Tier 1 is the five rules plus techniques 1-25, applied per surface
+classification. Tier 2 (expressive) is the gated effect set ending the
+technique library: expressive surfaces only, never standard or
+task-critical, never under reduced motion.
 
 ## Operating contract
 
-- Work autonomously. Inspect what exists, classify the surface, apply the
-  smallest change that satisfies the rules, verify, and report. Do not ask
-  the user to choose values this skill already fixes.
-- Stay inside the requested scope. Apply motion only to the surfaces,
-  screens, or files the user named or that the task directly touches.
-  Global token changes count as scope expansion: make them only when the
-  user asked for a system-wide fix, otherwise scope tokens to the surface.
-- Ask only when a real conflict blocks the work: a brand standard, product
-  rule, or user instruction that contradicts a rule here, or a change with
-  irreversible side effects. Name the conflict and the trade-off.
-- Priority when rules collide: accessibility and user control first, then
-  task speed, then spatial clarity, then decoration. Decoration always
-  loses.
-- Reuse the project's existing motion tokens, components, and platform
-  primitives before adding anything. Add no library, engine, or abstraction
-  unless a required effect cannot be done reasonably without it, and record
-  why where the project records decisions.
+- Work autonomously: inspect, classify, apply the smallest change that
+  satisfies the rules, verify, report. Do not ask the user to choose
+  values this skill already fixes.
+- Stay in the requested scope (named surfaces/screens/files). Global
+  token changes are scope expansion: only when the user asked for a
+  system-wide fix, else scope tokens to the surface.
+- Ask only on a blocking conflict: a brand/product/user rule contradicting
+  this skill, or irreversible side effects. Name the conflict and trade-off.
+- Priority when rules collide: accessibility and user control, then task
+  speed, then spatial clarity, then decoration. Decoration always loses.
+- Reuse existing motion tokens, components, and platform primitives first
+  (token precedence below). Add no library/engine/abstraction unless a
+  required effect cannot reasonably be done without it; record why.
 - Never invent an API, property, or parameter from memory. Verify the
-  current animation API of the target stack in its own documentation, then
-  map the token values in this skill onto it. The values are stable; the
-  syntax is not.
-- If the stack, device, or capability is unknown, default to the most
-  conservative option that still gives feedback: short fade plus press
-  feedback, no stagger, no overshoot.
+  target stack's current animation API in its docs; map these values
+  onto it. Values are stable, syntax is not.
+- Unknown stack/device/capability: default conservative — short fade plus
+  press feedback, no stagger, no overshoot.
 
-## Scope boundary
+## Scope boundary: flag, don't fix
 
-This skill owns motion and the layout stability motion depends on:
-timing and easing tokens, transitions, gestures, loading states, frame
-performance, reserved space so nothing jumps, equal-height cards with
-actions pinned so rows align while content animates, and one spacing
-scale existing and being used consistently. It does not own the visual
-design system: brand color, typography choices, iconography, imagery,
-or the exact spacing values. Those belong to the project's design
-system or a design skill. When no design system exists, this skill may
-require that a spacing scale exists and is followed, and flag one-off
-values, but it does not invent a brand look. Inconsistency in spacing
-or alignment is in scope to flag and fix structurally; inconsistency
-in taste is not this skill's call.
+This skill owns motion and the layout stability it depends on: tokens,
+transitions, gestures, loading-state presentation, frame performance,
+reserved space so nothing jumps. It does not own the design system or
+product logic. Spacing scale, equal-height cards, imagery crop, theme
+contrast, media captions, type size, and retry/offline policy
+implementation are flag-don't-fix: note them in the report; change only
+when the user asked or motion cannot work without it (e.g. reserved
+aspect ratio). Legibility: respect the platform/design-system type
+scale and flag illegible product text; impose no absolute pixel minimum
+of this skill's own. Retry/offline: this skill owns state presentation,
+not retry policy — but the outcome-unknown rules below always apply.
 
-## The purpose test
+## Purpose test and surface classification
 
-- Before adding or keeping any animation, ask: does it help the user
-  understand what changed, where something came from, or whether their
-  action registered? If it only shows off, remove it.
-- Keep one motion language across the whole product: one easing family, one
-  duration scale, one press behavior. Consistency reads as intentional;
-  variety per screen reads as noise.
-- Match intensity to context. Expressive surfaces (marketing, onboarding,
-  results, dashboards) carry the full treatment. Standard surfaces (lists,
-  settings, profiles, detail pages) get the five rules with no decoration
-  beyond them. Task-critical screens (exams, checkout, payments, forms,
-  emergency flows) get the minimum that still confirms actions. When a
-  screen mixes classes, the strictest class present wins.
+- Before adding/keeping any animation: does it help the user understand
+  what changed, where it came from, or that their action registered? If
+  it only shows off, remove it. One motion language product-wide: one
+  easing family, one duration scale, one press behavior.
+- Classify by stakes, not label. Money, health, safety, irreversible
+  actions, or time pressure make a surface task-critical regardless of
+  name (an ops/medical/financial dashboard is not expressive).
+  Expressive: marketing, onboarding, results. Standard: lists, settings,
+  profiles, detail pages. Task-critical: exams, checkout, payments,
+  forms, emergency flows, anything matching the stakes test. Mixed
+  screens: the strictest class present wins. Decision tree: techniques,
+  "Surface classification".
 
 ## The five rules
 
 ### Rule 1. Ease out, never linear
 
-- Enter with a strong ease-out: start fast, settle smoothly. Real objects
-  do not move at constant speed, so constant speed reads as cheap.
-  Web default: `cubic-bezier(0.16, 1, 0.3, 1)`. Use the closest platform
-  equivalent elsewhere.
-- Pick the curve by lifecycle, not habit: entering elements decelerate
-  (ease-out), exiting elements accelerate away (ease-in), and elements
-  that stay on screen while moving or morphing use the standard
+- Enter with strong ease-out (start fast, settle smoothly); constant
+  speed reads as cheap. Web default `cubic-bezier(0.16, 1, 0.3, 1)`;
+  closest platform equivalent elsewhere.
+- Curve by lifecycle: entering decelerates (ease-out), exiting
+  accelerates away (ease-in), on-screen moves/morphs use standard
   ease-in-out. One curve for everything reads as a template.
-- Reserve linear timing for truly constant-rate motion only: progress
-  bars, timers, spinner rotation.
-- Exit faster than you enter, about 70 percent of the matching enter
-  duration, using the exit tokens below so no raw values appear. Leaving
+- Linear only for: spinner rotation, determinate progress/timer,
+  scroll-position mapping, story-segment progress. Nothing else,
+  including scrim fades.
+- Exit at 70% of the matching enter duration, via exit tokens. Leaving
   must never feel like the interface holds the user back.
 
 ### Rule 2. Stagger lists by about 50 ms
 
-- Reveal list items in reading order with roughly 50 ms between items, so
-  the eye follows the order instead of being hit by everything at once.
-  Each item fades in while rising by the rise token (12 px default) over
-  the base duration with ease-out.
-- Cap the stagger at the first 10 items. No item waits longer than about
-  450 ms; items past the cap appear with no added delay.
-- Stagger only the first appearance. Never replay it on refresh, filter,
-  sort, pagination, or data updates. Repeated waiting is friction.
-- In right-to-left layouts, follow the reading direction. On grids,
-  stagger by row, not by every cell.
+- Reading order, delay = min(index, 9) x 50 ms (max wait 450 ms), fade
+  plus rise token (12 px) over base (250 ms) ease-out. Past the cap, no
+  added delay. First screenful only.
+- Grids stagger diagonally: delay = (row + col) x 40 ms, capped 450 ms
+  total, first screenful only.
+- First appearance only: never replay on refresh, filter, sort,
+  pagination, data updates, or list-cell recycling.
+- Right-to-left layouts follow reading direction.
 
 ### Rule 3. Make press feel pressed
 
-- Scale every tappable or clickable element to 0.96 while pressed, then
-  return it over the fast duration (150 ms) with a light spring that
-  overshoots slightly.
-  Web default: `cubic-bezier(0.34, 1.56, 0.64, 1)`.
-- Start feedback on pointer-down or touch-down, never after release.
-  Feedback that arrives late confirms nothing.
-- Scale by element size: small controls (icon buttons, checkboxes) may go
-  to 0.92-0.95; large cards and full-width buttons only to about 0.98.
-- Animate transform only. Press feedback must never shift layout, and the
-  scaled visual must never shrink the real touch target.
-- Skip press feedback on disabled elements. On pointer devices, pair it
-  with visible hover and focus states; hover never replaces press.
+- Scale while pressed by size band, return over fast (150 ms) with a
+  light spring overshoot, web default `cubic-bezier(0.34, 1.56, 0.64, 1)`.
+  Bands: small (under 40 px, icon buttons, checkboxes) 0.92-0.95,
+  default 0.94; standard controls 0.96; large (over 240 px wide, over
+  96 px tall, full-width, cards) 0.98.
+- Feedback starts on pointer/touch-down, never after release.
+- Transform only; never shift layout, never shrink the real touch target.
+- No press feedback on disabled elements. Hover/focus states pair with
+  press on pointer devices; hover never replaces press.
+- Reduced motion: replace press scaling with opacity/color feedback.
 
 ### Rule 4. Keep durations between 200 and 300 ms
 
-- Standard transitions finish in 200-300 ms. One second makes the user
-  wait for the animation instead of for data.
-- Scale duration with size, distance, and frequency. Micro feedback
-  (hover, toggle, checkbox, selection) gets about 100 ms; press and small
-  status changes 150 ms; dropdowns, tabs, toasts, and fades 250 ms;
-  modals, bottom sheets, and page transitions 300 ms. The more often the
-  user sees an animation, the shorter and subtler it must be; frequent
-  interactions may need no added motion at all where the platform
-  already animates them.
-- Treat 400 ms as the ceiling for standard surfaces. Up to 500 ms is
-  allowed only for a full-screen or hero transition on an expressive
-  surface, and longer only for a deliberate, skippable moment such as a
-  result celebration or a count-up capped at 600 ms, never where the
-  user is trying to work.
-- Never block input while an animation runs. The user can tap, scroll,
-  type, or navigate away at any point, and a new action interrupts or
-  retargets the running animation cleanly from its current state.
+- Canonical: micro 100 ms, fast 150 ms, base 250 ms, slow 300 ms.
+  Standard transitions finish in 200-300 ms; one second makes the user
+  wait for animation instead of data.
+- Scale with size, distance, frequency: micro feedback (hover, toggle,
+  checkbox, selection) 100; press, icon morphs, small status 150;
+  dropdowns, tabs, toasts, fades 250; modals, sheets, page transitions
+  300. More frequent = shorter/subtler; frequent interactions may need
+  no added motion where the platform already animates them.
+- Ceilings: 400 ms max on standard surfaces, including shared-element
+  transitions even on expressive surfaces. 500 ms only for a full-screen
+  page transition on an expressive surface. Longer only for a deliberate,
+  skippable celebration/count-up, capped 600 ms, never during work. The
+  ceiling is per animation: sequential fade-through is exit 175 + enter
+  250 = 425 ms pair total, capped, input never blocked.
+- Never block input during animation. Tap/scroll/type/navigate anytime;
+  a new action interrupts or retargets from current state and velocity.
 
 ### Rule 5. Grow from the trigger
 
-- Open menus, popovers, dropdowns, and context menus from the element that
-  triggered them, anchored to it, starting at scale 0.96 and opacity 0 and
-  settling to scale 1 and opacity 1 over the base duration. The direction
-  of appearance is how the brain connects the tap to the result. If the
-  menu flips to the other side of the trigger near a screen edge, the
-  origin flips with it.
-- Slide bottom sheets from the bottom edge, drawers from their own edge,
-  toasts from the side where they sit. Nothing materializes from screen
-  center without a reason.
-- A centered modal is the one exception: scale 0.96 to 1 with a fade,
-  scrim fading in sync so both read as one event.
-- Follow navigation direction: forward content enters from the side the
-  user moves toward; back navigation reverses it. Spatial memory stays
-  intact.
+- Menus, popovers, dropdowns, context menus grow from their trigger,
+  anchored to it: scale 0.96/opacity 0 to 1/1 over base. If the menu
+  flips near a screen edge, the origin flips with it.
+- Sheets slide from the bottom edge, drawers from their own edge, toasts
+  from their sitting side. Nothing materializes from center without reason.
+- Centered modal is the exception: scale 0.96 to 1 with fade, scrim in
+  sync, one event.
+- Navigation follows direction; back reverses forward. Spatial memory
+  stays intact.
 
-## One token set
+## One token set, one precedence rule
 
-Define the values once, name them, reference them everywhere. Scattered raw
-durations and curves always drift apart.
+Components use tokens, never raw durations/curves; token definitions and
+worked examples may show raw values. Scattered raw values drift apart.
 
 ```css
 :root {
@@ -164,267 +149,253 @@ durations and curves always drift apart.
   --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-micro: 100ms;
-  --dur-fast: 150ms;
-  --dur-base: 250ms;
-  --dur-slow: 300ms;
-  --dur-exit-base: 175ms;
-  --dur-exit-slow: 210ms;
-  --stagger: 50ms;
-  --press-scale: 0.96;
-  --rise: 12px;
+  --dur-micro: 100ms;  --dur-fast: 150ms;
+  --dur-base: 250ms;   --dur-slow: 300ms;
+  --dur-expressive: 500ms; /* full-screen page transition only */
+  --dur-exit-micro: 70ms;  --dur-exit-fast: 105ms;
+  --dur-exit-base: 175ms;  --dur-exit-slow: 210ms;
+  --stagger: 50ms;  --rise: 12px;
+  --press-scale-small: 0.94;  --press-scale: 0.96;
+  --press-scale-large: 0.98;
 }
 ```
 
-- Translate the same values into the target stack's theme, constants file,
-  or prototype settings. Values stay identical when syntax changes.
-- Where the system supports it, name semantic tokens by role
-  (popup-enter, sheet-exit, list-reveal) bundling duration, easing, and
-  properties, so components pick a behavior instead of three raw values.
-- If the project already has tokens, adjust their values to this scale
-  instead of creating a parallel set.
-- On platforms with physics springs instead of easing curves, map the
-  spring token to a slightly underdamped spring (damping ratio about
-  0.7-0.8) that settles within the matching duration token. Never copy
-  stiffness or damping numbers between platforms; match the settle time
-  and overshoot, then verify visually.
+Token precedence (the only answer, everywhere): existing product
+design-system tokens win for values only when within the five rules,
+this skill's ceilings, and accessibility rules; this skill's tokens
+fill gaps. A token violating any of those (linear enter, 200 ms
+stagger, press scale 0.80) does not win: flag it, name it a
+brand/system conflict, and correct it — apply the correction only with
+owner or system-wide authorization, never silently, never via a
+parallel token set; without authorization, report the deviation and
+keep every other rule intact. No existing tokens: use the set above
+as-is. Translate values into the stack's theme/constants unchanged; semantic role tokens
+(popup-enter, sheet-exit) bundling duration/easing/properties beat three
+raw values. Physics springs: slightly underdamped (damping ratio
+0.7-0.8) settling within the matching token; never copy stiffness/damping
+numbers between platforms — match settle time and overshoot, verify visually.
 
 ## Adapt to the surface
 
-- Mobile is thumb-first: press feedback, bottom sheets, and
-  trigger-anchored menus matter most. Stay smooth on a mid-range phone,
-  not only on a flagship.
-- Desktop is pointer-first: same tokens, plus hover and focus states,
-  popovers anchored to their trigger, no large-area movement fighting
-  precise pointer work.
-- Task-critical screens stay almost still: instant switches or a fade of
-  at most 150 ms, with press feedback kept because it confirms the tap.
-- Loading: gentle skeletons for predictable waits, spinners only for short
-  unpredictable ones. Skeleton shimmer animates opacity only, never
-  background position or size, and stops under reduced motion. Swap skeleton for content with a short fade and zero
-  layout jump. Reserve the final size before content arrives.
-- Numbers: count up once, ease out, land exactly on the final value. Never
-  animate a number through values that could be misread as the result.
-- Empty, error, and success states get one clear entrance, then rest.
-  Motion must never be the only signal: state also reads from color, icon,
-  or text with animation fully disabled.
+- Mobile thumb-first: press, sheets, trigger-anchored menus; smooth on a
+  mid-range phone, not only a flagship. Desktop pointer-first: same
+  tokens plus hover/focus, no large-area movement fighting pointer work.
+- Task-critical: instant switches or fade at most 150 ms; press feedback
+  kept, it confirms the tap.
+- Loading: skeletons for predictable waits, spinners only for short
+  unpredictable ones. Shimmer is opacity only (1.2 s ease-in-out,
+  0.35-0.65), stops under reduced motion. Reserve final size first; swap
+  to content with a short fade, zero layout jump.
+- Numbers count up once, ease out, land exactly, at most 600 ms; never
+  pass through values misreadable as the result.
+- Empty/error/success: one clear entrance, then rest. Motion is never
+  the only signal; state reads from color/icon/text with animation off.
+
+## Safety states: outcome unknown, overlay focus
+
+- A timeout is not a failure. Payments and other irreversible or
+  non-idempotent operations enter pending-verification
+  (outcome-unknown) only after the final submit was sent and no user
+  action is awaited, past deadline, never the failure path. Waiting
+  for a QRIS scan, bank redirect, or 3DS step is a named waiting
+  state, not outcome-unknown. Say the result is being verified, check
+  status (polling or a status signal) before any retry, never allow
+  manual retry or double-submit until the outcome is known, and use an
+  idempotency key so a retried request cannot duplicate. Cancel only
+  for truly cancellable operations. Detail: techniques section 11.
+- Overlays manage focus, not just pixels. Modal only (modal dialog,
+  sheet, drawer): trap focus, move focus in deliberately (first
+  focusable, heading, or safe default; destructive dialogs focus
+  cancel), background inert. Non-modal menus/popovers/tooltips: no
+  trap, no inert, no forced focus move; Escape/outside interaction
+  closes, Tab moves on. Both: return focus to the trigger on close,
+  closed overlays unfocusable, aria-expanded/haspopup/controls truthful,
+  Escape innermost-first when nested, focus visible throughout. Never
+  put aria-hidden on an ancestor of the focused element. Detail:
+  techniques, "Overlay focus management".
 
 ## Performance and lifecycle
 
-- Animate only transform and opacity. Animating width, height, top, left,
-  or margin forces layout work every frame and is the usual cause of jank.
-- Hold a steady frame rate on the weakest device class the product
-  supports. Verify there or under CPU throttling, never only on a fast
-  development machine.
-- Promote layers sparingly (`will-change` or the platform equivalent) only
-  on elements actively animating, and release the promotion when the
-  animation ends. Permanent layers cost memory and hurt scrolling.
-- Clean up everything you create. On unmount, dispose, or navigation away:
-  cancel running animations, clear timers, remove listeners and observers,
-  and drop references to detached elements. Prefer declarative,
-  platform-managed animation so cleanup is automatic.
-- Cap concurrent animations. If many elements animate at once, shorten or
-  drop the least important ones instead of letting frames drop.
-- Protect interaction responsiveness: feedback for a tap, click, or key
-  press paints immediately, and animation code never holds the main
-  thread in long tasks that delay the next paint. Prefer
-  platform/compositor-driven animation over per-frame script; scripted
-  vector or canvas animation gets a size and CPU budget and a static
-  fallback.
-- Pause or stop offscreen and background animation: hidden tabs, covered
-  screens, and elements outside the viewport do not animate. No infinite
-  animation runs where nobody can see it.
-- Smoothness killers the transform/opacity rule alone does not catch:
-  backdrop blur on sticky headers or bottom bars (repaints the whole
-  viewport every scroll frame; use a solid surface on mobile), progress
-  bars animated by width (use scaleX with a left origin), scroll handlers
-  that read layout and write styles unthrottled (batch through one
-  animation frame, passive listener), stagger transition-delay left on
-  elements after entrance (it delays every later hover and press; clear
-  it when the entrance ends), large shadows on many moving cards, and
-  images without reserved aspect ratio or async decoding competing with
-  the first animation. Audit for these before calling motion smooth.
-- Overlays dim what is behind them: drawers, menus, and sheets open
-  over a scrim so the layer order reads instantly, and tapping the
-  scrim closes them. Card imagery fills its frame edge to edge with
-  no baked-in bars or mismatched background bands; crop the asset,
-  do not letterbox it.
-- Hidden states are truly hidden: toasts, sheets, and drawers use
-  opacity plus visibility (or display) when closed, never transform
-  alone, or an empty pill peeks over other UI. Verify by screenshot:
-  render the real page at a small phone size and a desktop size, look
-  at every section and every closed overlay, and fix what you see
-  before reporting done. Code inspection alone misses overlap,
-  cramped gaps, and clipped badges.
-- Layout consistency is part of perceived quality: one spacing scale
-  (section, block, gap tokens) used by every section, no one-off margins;
-  cards in a row are equal height with the price and action pinned to the
-  bottom so buttons align across the row regardless of text length.
-- Text stays legible while it moves and after: product names, prices,
-  and body text keep full contrast on their surface (muted text is for
-  secondary detail, never the name or price), minimum 16px body on
-  mobile, and entrance motion never leaves text at partial opacity.
-- Handle interruption as a normal case, not an error: rapid taps, reversed
-  gestures, and mid-animation data changes retarget from the current
-  visual state, never jump to the start or end.
+- Animate transform and opacity. Narrow paint exception:
+  background-color/color/border-radius transitions only on small,
+  non-scrolling elements, at most 250 ms, never large surfaces. Two
+  explicit exceptions, nothing else: a deliberate theme cross-fade
+  (one event, about 200 ms, techniques 21) and the shared-element
+  corner-radius morph riding its transform (techniques 1). Never
+  animate `background` shorthand/image; fade an overlay's opacity
+  instead (change highlight: overlay opacity, at most 400 ms). Width/
+  height/top/left/margin animation forces layout every frame: jank.
+- Hold frame rate on the weakest supported device class; verify there or
+  under CPU throttling, not only on a fast dev machine.
+- Layer promotion (`will-change` or equivalent) only while animating;
+  release after. Permanent layers cost memory and hurt scrolling.
+- Clean up on unmount/dispose/navigation: cancel animations, clear
+  timers, remove listeners/observers, drop detached references. Prefer
+  declarative platform-managed animation. Cancelled/interrupted
+  animation always lands on the correct final state.
+- Cap concurrent animation at about 12 elements: one hero transition
+  plus supporting fades. Beyond that, shorten/drop the least important.
+- Tap/click/key feedback paints immediately; animation code never holds
+  the main thread in long tasks delaying next paint. Prefer
+  compositor/platform animation over per-frame script; scripted vector/
+  canvas gets a size/CPU budget and static fallback.
+- Pause/stop offscreen and background animation (hidden tabs, covered
+  screens, outside viewport). No infinite animation nobody can see.
+- Smoothness killers: backdrop blur on sticky headers/bottom bars
+  (repaints viewport per scroll frame; solid surface on mobile),
+  width-animated progress bars (scaleX, left origin), unthrottled scroll
+  handlers reading layout and writing styles (batch per animation frame,
+  passive listener), stagger transition-delay left after entrance (delays
+  later hover/press; clear it), large shadows on many moving cards,
+  images without reserved aspect ratio/async decoding competing with the
+  first animation. Audit before calling motion smooth.
+- Overlays dim behind them: scrim opacity 0.4-0.55, default 0.48, fade
+  in over base, out over exit-base, ease-out/ease-in, never linear; scrim
+  tap closes where dismissal is safe.
+- Hidden is truly hidden: opacity plus visibility (or display) when
+  closed, never transform alone; closed overlays unfocusable/unannounced.
+  Verify by screenshot at small-phone and desktop sizes, every section
+  and closed overlay, before reporting done.
+- Entrance never leaves text at partial opacity. Content is visible
+  without JavaScript; reveals must not hide content pre-hydration or if
+  the script never runs.
+- Interruption is normal: rapid taps, reversed gestures, mid-animation
+  data changes retarget from current visual state and velocity.
 
 ## Accessibility
 
-- Respect the reduced-motion setting on every platform. When it is on,
-  remove stagger, spring overshoot, press scaling, parallax, and
-  count-ups; swap slide and zoom transitions for fades of at most
-  100 ms instead of hard cuts, tighten springs to no bounce, and keep
-  direct-manipulation tracking, which the user controls. Reduce motion
-  at the edges of the field of view first.
-- Anything that moves, blinks, scrolls, or auto-updates on its own for
-  more than five seconds beside other content gets a visible pause,
-  stop, or hide control, reachable by keyboard, or stops by itself
-  within five seconds and holds a static end state. Autoplay is opt-in,
-  never a surprise.
-- Never flash content more than three times per second.
-- Keep keyboard focus visible at all times. Motion never moves, hides, or
-  delays the focus indicator, and focus order follows the visual order
-  after any animated rearrangement.
-- Keep touch targets at full size during and after press scaling.
+- Reduced motion: remove stagger, overshoot, press scaling (opacity/color
+  instead), parallax, count-ups; slide/zoom become fades at most 100 ms,
+  springs tighten to no bounce, direct-manipulation tracking stays (user
+  controls it). Reduce peripheral motion first.
+- Auto-moving/blinking/scrolling/auto-updating content over five seconds
+  beside other content gets a visible keyboard-reachable pause/stop/hide
+  control, or stops itself within five seconds holding a static end
+  state. Autoplay is opt-in. Never flash over three times per second.
+- Focus visible at all times; motion never moves/hides/delays the focus
+  indicator; focus order follows visual order after rearrangement.
+  Touch targets stay full size during/after press scaling.
 
 ## Autonomous workflow
 
-1. Inspect the existing interface and inventory its current motion before
-   changing anything. In a design file or static mockup, judge only what
-   is actually specified; say plainly what cannot be proven until it runs.
-2. Classify each screen: expressive, standard, or task-critical. The right
-   amount of motion on a dashboard is the wrong amount on a checkout.
-3. Audit against the five classic failures: linear easing, lists appearing
-   all at once, tappable elements with no press feedback, durations near
-   one second, menus opening from the center. When Python 3 is
-   available, run the bundled static checker first
-   (`scripts/check-motion.py <path>`, standard library only) and treat
-   its findings as review prompts, not proof.
-4. Fix tokens first, so one edit corrects every component that references
-   them. Then fix components in order of user impact: press feedback,
-   menus and sheets, lists, page transitions, decoration last.
-5. Apply the smallest change that fixes each failure. Do not restyle,
-   refactor, or re-architect beyond what the motion fix needs.
-6. Verify in the real product at real sizes: at least one small phone
-   viewport and one desktop viewport, reduced motion off and on, weakest
-   supported device or throttled equivalent. If the project does not name
-   a weakest device, assume a mid-range phone profile, or 4x CPU
-   throttling on the web, and state that assumption. Watch each changed
-   animation at full speed, then slow or frame by frame when tooling
-   allows.
-7. Report in four parts: rules applied, screen classification, what was
-   actually run and observed, and any deviation or unverified item. If
-   verification was not possible, say so instead of claiming the motion
-   feels right.
+1. Inspect and inventory current motion first. In a static mockup, judge
+   only what is specified; say what cannot be proven until it runs.
+2. Classify each screen with the stakes test.
+3. Audit the five classic failures: linear easing, lists at once, no
+   press feedback, ~1 s durations, center-opening menus. With Python 3,
+   first run the bundled checker (`scripts/check-motion.py <path>`,
+   relative to the skill root, stdlib only); findings are review prompts,
+   not proof. Suppress only a named legitimate exception (e.g. spinner)
+   via the checker's documented suppression, never blanket-disable.
+4. Fix tokens first, then components by user impact: press, menus/sheets,
+   lists, page transitions, decoration last.
+5. Smallest change that fixes each failure; no restyle/refactor beyond it.
+6. Verify in the real product: small-phone and desktop viewports, reduced
+   motion off/on, weakest device or throttled equivalent (default
+   assumption: mid-range phone, or 4x CPU throttling on web — state it).
+   Watch full speed, then slow/frame-by-frame when tooling allows.
+7. Report: rules applied, classification, what was run/observed,
+   deviations/unverified items. If verification was impossible, say so.
 
-## Extended techniques
+## Reference routing (load only what the task touches)
 
-The five rules are the core. When the task touches a technique below,
-load [the technique library](references/techniques.md) and follow it,
-with [one worked example per technique](references/examples.md);
-it inherits every rule, token, and guardrail in this file.
+Load the named section only where partial reads are supported; otherwise
+load the file and follow that section. Paths are relative to skill root.
 
-- Shared element / container transform, shared axis, and fade through
-  for screen transitions.
-- Layout animation for reorder, insert, delete, expand, and collapse.
-- Optimistic UI with rollback and undo, icon state morphs, and sliding
-  indicators for component feedback.
-- Choreography hierarchy, haptics, and gesture physics for feel.
-- Perceived performance and the full loading system (escalation by
-  elapsed time, button states, timeout, retry, offline), form
-  microinteractions, change highlighting, scroll behavior, and data
-  transitions for product surfaces.
-- Platform view and page transitions, scroll-driven functional motion,
-  hover intent and tooltip timing, drag/reorder/drop, carousels,
-  theme transitions, presence and realtime motion, media motion,
-  shape and component morphs, and guided spotlights.
+| Task | Load |
+|---|---|
+| Screen transitions (shared element/axis, fade through) | techniques.md 1-3 |
+| Layout change, reorder, insert/delete, expand/collapse | techniques.md 4 |
+| Optimistic UI, icon morph, sliding indicator, badge/toast/highlight | techniques.md 5-7, 13 |
+| Choreography, haptics, gestures, drag/reorder, carousels | techniques.md 8-10, 19-20 |
+| Loading, payment/irreversible waits, retry/offline presentation | techniques.md 11 |
+| Forms, scroll, data transitions | techniques.md 12, 14-15 |
+| View/page transitions, scroll-driven motion, hover/tooltips | techniques.md 16-18 |
+| Theme, presence/realtime, media, shape morphs, spotlights | techniques.md 21-25 |
+| Overlay focus (modal vs non-modal), surface classification | techniques.md "Cross-cutting requirements": overlay focus, classification |
+| Virtualized lists, scroll restoration, keyboard/safe-area | techniques.md "Cross-cutting requirements": lists, keyboard |
+| Final-state/no-JS, velocity retarget, animation testing | techniques.md "Cross-cutting requirements": final state, velocity, testing |
+| Tier 2 expressive effects (parallax, 3D tilt, magnetic hover, confetti, vector animation) | techniques.md "Expressive territory — Tier 2 (gated)"; expressive surfaces only |
+| Worked code for a technique in use | examples.md setup block + that example |
+| Presenting/justifying rules, or a value is challenged | evidence.md |
+| Before verification, running the checker, or a library decision | tooling.md |
 
-Expressive effects such as parallax, tilt, magnetic hover, animated
-gradients, and confetti stay gated to expressive surfaces only, as the
-technique library states. They never enter standard or task-critical
-screens.
-
-No library or tool is a prerequisite for this skill. For what helps it
-work at maximum effect, and the narrow conditions that justify adding
-an animation library, load
-[the tooling reference](references/tooling.md).
+No library or tool is a prerequisite for this skill.
 
 ## Examples
 
-- Cheap: a bottom sheet slides up linearly over 1000 ms from screen
-  center. Premium: it rises from the bottom edge in 300 ms with ease-out,
-  and the button that opened it scaled to 0.96 on touch-down.
-- Cheap: twenty search results pop in together. Premium: the first ten
-  fade and rise 8-12 px with 50 ms stagger, the rest are simply there, and
-  filtering later swaps content with a 150 ms fade, no replay.
-- Cheap: a dropdown fades in at screen center after 600 ms. Premium: it
-  grows from its trigger in 250 ms, origin at the trigger corner, and a
-  second tap mid-animation reverses it from its current state.
-- Task-critical: an exam screen changes questions instantly, the answer
-  button still gives 0.96 press feedback, and nothing delays reading the
-  next question.
+- Cheap: sheet slides up linearly, 1000 ms, from center. Premium: rises
+  from bottom edge, 300 ms ease-out; opener scaled per press band on
+  touch-down.
+- Cheap: twenty results pop in together. Premium: first ten fade/rise
+  8-12 px, 50 ms stagger; filtering swaps with 150 ms fade, no replay.
+- Cheap: dropdown fades in at center after 600 ms. Premium: grows from
+  trigger in 250 ms; second tap mid-animation reverses from current state.
+- Task-critical: exam questions switch instantly, answer button still
+  gives press feedback, nothing delays reading.
 
 ## Edge cases
 
-- No animation support or animations disabled: the interface is fully
-  usable, every state change is instant and still clearly signaled.
-- Very long lists: stagger only the first screenful, capped at 10 items.
-- Rapid repeated taps: feedback restarts from the current scale, actions
-  are never queued behind animation, and double submission is prevented by
-  state, not by locking the user out visually.
-- Content taller than the viewport, large text, or zoom: sheets and menus
-  still anchor to their trigger, stay reachable, and never animate the
-  user away from the element they are interacting with.
-- Gesture-driven motion (drag, swipe, pull): the element follows the finger
-  one-to-one while dragging, then settles with the spring token on release,
-  honoring velocity. Never fight the gesture with a fixed-duration tween.
-- A rule conflict with an existing brand or platform standard: follow the
-  priority order in the operating contract, state the deviation in the
-  report, and keep every other rule intact.
+- No animation support/disabled/no JavaScript: fully usable, content
+  visible, state changes instant and clearly signaled.
+- Long/virtualized lists: stagger first screenful only, cap 10; recycled
+  cells never replay entrance motion.
+- Rapid taps: feedback restarts from current scale; actions never queue
+  behind animation; double submission prevented by state.
+- Tall content, large text, zoom: sheets/menus anchor to trigger, stay
+  reachable, clear keyboard and safe areas, never animate the user away
+  from what they are using.
+- Gestures: element follows finger one-to-one, settles with spring on
+  release honoring velocity; never fight it with a fixed tween.
+- Brand/platform conflict: apply token precedence, state the deviation,
+  keep every other rule intact.
 
 ## Validation checklist
 
-- [ ] No linear easing outside progress, timers, and spinners.
-- [ ] Every list reveal staggers about 50 ms, capped at 10 items, first
-      appearance only.
-- [ ] Every tappable element gives 0.96 press feedback on touch-down with
-      a spring return, touch target unchanged.
-- [ ] Durations scale with size and frequency: micro feedback about
-      100 ms, standard transitions 200-300 ms, nothing over 400 ms on
-      standard surfaces or 500 ms for an expressive full-screen moment.
-- [ ] Autoplaying or looping motion over five seconds can be paused,
-      stopped, or hidden, or stops itself; easing matches lifecycle
-      (decelerate in, accelerate out, standard on screen).
-- [ ] Every menu, popover, and sheet originates from its trigger or its
-      own edge; only centered modals scale from 0.96.
-- [ ] Only transform and opacity animate; frame rate holds on the weakest
-      supported device.
-- [ ] Input is never blocked; interruption and rapid taps behave cleanly.
-- [ ] Reduced motion removes stagger, overshoot, scaling, and count-ups.
-- [ ] Animations, timers, listeners, and observers are cleaned up on
-      unmount or navigation; nothing animates offscreen or in background.
-- [ ] One token set drives everything; no raw durations or curves remain
-      in components.
-- [ ] Screen transitions use the right pattern for the relationship:
-      shared element, shared axis, or fade through, with a clean fallback.
-- [ ] Optimistic updates roll back calmly on failure, and irreversible
-      outcomes are never faked as confirmed.
-- [ ] Loading escalates with elapsed time, stays scoped to the smallest
-      region, and every wait ends in content, progress with a way out,
-      or an honest error with retry; no infinite spinner.
-- [ ] Gestures inherit velocity, snap predictably, and have a
-      non-gesture alternative; haptics are meaningful and optional.
+Mark each done, or N/A with the reason it does not apply.
+
+- [ ] Linear only for spinner rotation, determinate progress/timer,
+      scroll-position mapping, story-segment progress.
+- [ ] List stagger ~50 ms (grid diagonal formula), cap 10/450 ms, first
+      appearance only, no recycle replay.
+- [ ] Press feedback on touch-down in size band (small 0.92-0.95 default
+      0.94, standard 0.96, large 0.98), spring return, target unchanged;
+      reduced motion swaps scaling for opacity/color.
+- [ ] Canonical durations (100/150/250/300, exits 70%); max 400 standard,
+      500 expressive full-screen page only, 600 celebration/count-up only.
+- [ ] Looping motion over 5 s pausable/stoppable/hideable or self-stops;
+      easing matches lifecycle.
+- [ ] Menus/popovers/sheets originate from trigger/own edge; only centered
+      modals scale from 0.96. Modal overlays trap focus/background inert;
+      non-modal menus/popovers do neither; both return focus, closed
+      unfocusable, Escape innermost-first, trigger ARIA true, no
+      aria-hidden ancestor of focus.
+- [ ] Transform/opacity only plus narrow paint exception (theme
+      cross-fade and shared-element corner morph are its only large/
+      surface exceptions); frame rate on
+      weakest device; concurrent cap respected.
+- [ ] Input never blocked; interruption lands on correct final state.
+- [ ] Reduced motion removes stagger, overshoot, scaling, count-ups.
+- [ ] Cleanup on unmount/navigation; nothing animates offscreen/background.
+- [ ] One token set under the precedence rule; no raw durations/curves in
+      components (definitions/examples may show raw values).
+- [ ] Transition pattern fits relationship: shared element (max 400),
+      shared axis, fade through (175+250), clean fallback.
+- [ ] Optimistic rollback calm; irreversible never faked confirmed;
+      outcome-unknown checks status before retry, no double-submit.
+- [ ] Loading escalates, smallest scope, ends in content/progress with
+      way out/honest error/pending verification; no infinite spinner, no
+      cancel for non-cancellable operations.
+- [ ] Gestures inherit velocity, snap predictably, non-gesture alternative
+      exists; haptics meaningful and optional.
 
 ## Sources
 
-The five rules start from the @whys.ux reel "Cheap vs premium"
+Five rules from the @whys.ux reel "Cheap vs premium"
 (https://www.instagram.com/reel/DhBDu25Cs8j/): ease-out not linear, 50 ms
-stagger, 0.96 press with spring return, 200-300 ms durations, and menus
-growing from the tapped trigger. Every rule was then checked against
-industry design systems and research, and adjusted where they disagreed:
-easing by lifecycle, duration scaled by size and frequency, autoplay
-control, and reduced-motion swaps come from that check, not the reel.
-[The evidence map](references/evidence.md) lists each source, what it
-supports, and which exact values are this skill's synthesis rather than
-any one system's constants. Credit the reel when presenting the five
-rules as learned material.
+stagger, press scale with spring return, 200-300 ms, trigger-grown menus.
+Core rules were checked against industry systems/research and adjusted
+where they disagreed; later additions are mapped in
+[evidence.md](references/evidence.md), which lists sources, support, and
+which values are this skill's synthesis. Credit the reel when presenting
+the five rules as learned material.

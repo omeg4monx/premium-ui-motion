@@ -20,9 +20,23 @@ the web, the platform animation and gesture systems on mobile.
 - **Screen reader pass** for state announcements on loading, optimistic
   updates, drag reorder, and toasts.
 - **Python 3** (standard library only) to run the bundled static
-  checker: `python3 scripts/check-motion.py <path>`. It flags linear
-  easing, `transition: all`, layout-property animation, permanent
-  `will-change`, and durations over 400 ms as review prompts.
+  checker from the **skill root** (the folder containing `SKILL.md`):
+  `python3 scripts/check-motion.py <path>`. Paths in this skill are
+  relative to the skill root, not the project being audited. Exit
+  codes: 0 clean, 1 findings, 2 usage/IO error (a nonexistent path is
+  an error, never a silent pass). `--help` prints usage. It is a
+  heuristic review prompt, not proof: it flags linear easing,
+  `transition: all`, layout-property animation, permanent
+  `will-change`, backdrop blur on scrolling/sticky/large surfaces,
+  overlong durations, and common Tailwind, native (Kotlin/Swift/Dart),
+  and WAAPI patterns, including multi-line declarations; Markdown files
+  are scanned by fenced code block only. Legitimate exceptions are
+  recognized by context (spinner rotation, determinate progress/timer,
+  scroll/story progress, skeleton pulse, count-up/celebration up to
+  600 ms). Suppress a reviewed finding with a `check-motion-ignore`
+  comment on the same line or the line above, with a reason. A clean
+  run means no known anti-patterns were found; it does not prove the
+  motion feels right — that still needs the real product.
 
 ## Optional install tooling (for the skill itself)
 
