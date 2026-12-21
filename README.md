@@ -3,15 +3,16 @@
 </p>
 
 <p align="center">
-  <b>An Agent Skill that makes any website or mobile app feel premium through motion alone.</b><br>
+  <b>An open Agent Skill that makes any website or mobile app feel premium through motion alone.</b><br>
   Model-agnostic · Agent-agnostic · Stack-agnostic · No library required
 </p>
 
 <p align="center">
   <a href="https://omeg4monx.github.io/premium-ui-motion-demo/"><img alt="Live demo" src="https://img.shields.io/badge/%E2%96%B6_Live_demo-Senja_Seduh-e86a2c?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-3.7.1-4a2c14?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-3.7.2-4a2c14?style=for-the-badge">
   <img alt="Techniques" src="https://img.shields.io/badge/techniques-25-7a3b12?style=for-the-badge">
   <img alt="Dependencies" src="https://img.shields.io/badge/skill_dependencies-zero-2e7d32?style=for-the-badge">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -30,9 +31,8 @@
 > **Install it in one clone:** jump straight to
 > [Install](#-install) for per-agent commands (Claude Code, Codex,
 > Antigravity, OMP), a one-copy layout serving every agent, and
-> post-install verification. This repository is private, so
-> authenticate with GitHub first (`gh auth login`, or an SSH key
-> with access) before cloning.
+> post-install verification. Free and open source under the
+> [MIT License](LICENSE).
 
 ---
 
@@ -75,6 +75,7 @@ understand, or is it only showing off?*
 | [`references/tooling.md`](references/tooling.md) | What is required (nothing) and what is recommended for maximum effect |
 | [`scripts/check-motion.py`](scripts/check-motion.py) | Dependency-free static checker (heuristic, suppression-aware): linear easing, `transition: all`, layout animation, backdrop blur on scrolling surfaces, permanent `will-change`, overlong durations, Tailwind/native/WAAPI patterns |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed per version |
+| [`LICENSE`](LICENSE) | MIT License |
 
 **Scope, honestly:** this skill owns motion and the layout stability
 motion depends on. Brand color, typography, spacing values, and taste
@@ -1393,9 +1394,7 @@ document.addEventListener('keydown', (event) => {
 
 ## 🚀 Install
 
-This repository is private, so authenticate with GitHub first
-(`gh auth login`, or use an SSH key with access). Then clone it straight
-into your agent's skills directory. The folder name must stay
+Clone it straight into your agent's skills directory. The folder name must stay
 `premium-ui-motion` to match the skill name. Commands below assume a
 Unix shell (macOS/Linux/WSL); on native Windows use the equivalent
 paths. Cloning into a folder that already exists fails — update with
@@ -1489,9 +1488,7 @@ updates every agent.
 ### Without git clone
 
 With the skills CLI (Node.js 22.20 or later), one command installs into
-Claude Code, Codex, and Antigravity at personal scope. Private
-repositories use the same command; it reuses your existing Git, GitHub
-CLI, or SSH authentication:
+Claude Code, Codex, and Antigravity at personal scope:
 
 ```bash
 npx skills add omeg4monx/premium-ui-motion -a claude-code -a codex -a antigravity -g
@@ -1569,3 +1566,8 @@ web.dev, Android predictive back, and Airbnb's Lottie engineering.
 [references/evidence.md](references/evidence.md) maps each source to
 what it supports, where the check changed the skill, and which exact
 values are synthesis rather than any one system's constants.
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE). Use it, copy it, modify it, ship it;
+keep the copyright notice.

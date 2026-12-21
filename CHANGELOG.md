@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7.2 — 2026-12-21
+
+Publish preparation: MIT License added (owner's decision), `license: MIT`
+declared in the skill frontmatter, private-repository wording removed from
+the README, license badge and section added. No rule changes.
+
 ## 3.7.1 — 2026-12-21
 
 Patch round from the re-audit of v3.7.0 (2026-12-21): twelve P1
